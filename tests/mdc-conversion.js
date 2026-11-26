@@ -79,3 +79,18 @@ for ( const [ input, expected ] of shortcode_cases ) {
 }
 
 console.log( 'PRUEBAS DE CONVERSIÓN MdC (incluye shortcode): OK' );
+
+// 1.6.0: los ejemplos del compositor del bloque deben convertirse sin errores ni signos �.
+{
+	const src = require( 'node:fs' ).readFileSync( require( 'node:path' ).join( __dirname, '../src/composer.js' ), 'utf8' );
+	const examples = [ ...src.matchAll( /mdc: '([^']+)'/g ) ].map( ( m ) => m[ 1 ] );
+	assert.ok( examples.length >= 5, 'hay ejemplos en el compositor' );
+	for ( const ex of examples ) {
+		const out = convert( ex );
+		assert.ok( out.length > 0 && ! out.includes( '�' ), 'ejemplo convertible: ' + ex );
+		console.log( '✓ ejemplo ' + ex );
+	}
+	// Texto con HTML no supera el análisis (no llega a innerHTML).
+	assert.throws( () => convert( 'x<img src=x onerror=alert(1)>' ) );
+	console.log( '✓ HTML en el MdC se rechaza en el análisis' );
+}

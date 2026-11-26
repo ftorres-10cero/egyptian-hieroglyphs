@@ -45,6 +45,27 @@
 	/**
 	 * Inserta el código del signo seleccionado (paleta).
 	 */
+	function note( text, style ) {
+		var p = document.createElement( 'p' );
+		p.setAttribute( 'style', style );
+		p.textContent = text;
+		return p;
+	}
+
+	function fillSignButton( btn, s ) {
+		var glyph = document.createElement( 'span' );
+		glyph.className = 'ft-hiero-sign-glyph';
+		glyph.textContent = s.u;
+		var code = document.createElement( 'span' );
+		code.className = 'ft-hiero-sign-code';
+		code.textContent = s.c;
+		btn.appendChild( glyph );
+		btn.appendChild( code );
+	}
+
+	/**
+	 * Inserta el código del signo seleccionado (paleta).
+	 */
 	function insertSign( code ) {
 		insertText( code );
 	}
@@ -62,8 +83,7 @@
 			return s.g === cat;
 		} );
 		if ( list.length === 0 ) {
-			grid.innerHTML = '<p style="color:#757575;">' +
-				window.ftHieroI18n.noSigns + '</p>';
+			grid.appendChild( note( window.ftHieroI18n.noSigns, 'color:#757575;' ) );
 			return;
 		}
 		list.forEach( function ( s ) {
@@ -71,9 +91,7 @@
 			btn.type = 'button';
 			btn.className = 'button button-small ft-hiero-sign';
 			btn.title = s.c + ( s.t ? ' · ' + s.t : '' );
-			btn.innerHTML =
-				'<span class="ft-hiero-sign-glyph">' + s.u + '</span>' +
-				'<span class="ft-hiero-sign-code">' + s.c + '</span>';
+			fillSignButton( btn, s );
 			btn.addEventListener( 'click', function () {
 				insertSign( s.c );
 			} );
@@ -94,13 +112,11 @@
 		var text = ta.value.trim();
 		preview.innerHTML = '';
 		if ( ! text ) {
-			preview.innerHTML = '<p style="color:#757575;font-style:italic;">' +
-				window.ftHieroI18n.previewHint + '</p>';
+			preview.appendChild( note( window.ftHieroI18n.previewHint, 'color:#757575;font-style:italic;' ) );
 			return;
 		}
 		if ( typeof mdcsyntax === 'undefined' ) {
-			preview.innerHTML = '<p style="color:#b32d2e;">' +
-				window.ftHieroI18n.converterMissing + '</p>';
+			preview.appendChild( note( window.ftHieroI18n.converterMissing, 'color:#b32d2e;' ) );
 			return;
 		}
 		var lines = text.split( '\n' );
@@ -192,9 +208,7 @@
 						btn.type = 'button';
 						btn.className = 'button button-small ft-hiero-sign';
 						btn.title = s.c + ( s.t ? ' · ' + s.t : '' );
-						btn.innerHTML =
-							'<span class="ft-hiero-sign-glyph">' + s.u + '</span>' +
-							'<span class="ft-hiero-sign-code">' + s.c + '</span>';
+						fillSignButton( btn, s );
 						btn.addEventListener( 'click', function () {
 							insertSign( s.c );
 						} );

@@ -11,7 +11,7 @@
  * Plugin Name:       Egyptian Hieroglyphs (MdC)
  * Plugin URI:        https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/
  * Description:       Renders Egyptian hieroglyphs from Manuel de Codage (MdC) transliteration as SVG, using HieroJax and the NewGardiner font. Includes a Gutenberg block and a shortcode.
- * Version:           1.5.9
+ * Version:           1.6.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            ftorres.es
@@ -24,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FT_HIERO_VERSION', '1.5.9' );
+define( 'FT_HIERO_VERSION', '1.6.0' );
 define( 'FT_HIERO_PLUGIN_FILE', __FILE__ );
 define( 'FT_HIERO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FT_HIERO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -82,6 +82,9 @@ function ft_hiero_maybe_enqueue_frontend( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block', 'ft_hiero_maybe_enqueue_frontend', 10, 2 );
+
+// Accesibilidad (role/aria-label) y pie opcional del bloque.
+add_filter( 'render_block', array( 'EgyptianHieroglyphs\\Assets', 'render_block_a11y' ), 11, 2 );
 
 /**
  * Encola los assets del frontend cuando el contenido de la entrada contiene

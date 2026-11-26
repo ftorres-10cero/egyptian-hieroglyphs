@@ -4,6 +4,7 @@
  * Depende del parser incluido en `assets/mdcconversion.js` (HieroJax, GPL-3.0),
  * que se carga en el editor como script clásico y expone `window.mdcsyntax`.
  */
+import { __, sprintf } from '@wordpress/i18n';
 
 /**
  * Convierte texto MdC (una o varias líneas) a codificación Unicode.
@@ -24,14 +25,15 @@ export function mdcToUnicode( mdcText ) {
 	if ( typeof window === 'undefined' || ! window.mdcsyntax ) {
 		return {
 			unicode: '',
-			errors: [ 'El conversor MdC no está disponible (window.mdcsyntax).' ],
+			errors: [ __( 'The MdC converter is not available.', 'egyptian-hieroglyphs-mdc' ) ],
 			warnings,
 		};
 	}
 
 	const lines = mdcText.split( '\n' );
 
-	for ( const line of lines ) {
+	const multi = lines.filter( ( l ) => l.trim() ).length > 1;
+	for ( const [ index, line ] of lines.entries() ) {
 		if ( ! line.trim() ) {
 			continue;
 		}
@@ -53,15 +55,27 @@ export function mdcToUnicode( mdcText ) {
 			unicode.push( lineOut );
 		} catch ( err ) {
 			const msg = err && err.message ? err.message : String( err );
-			errors.push( msg.split( '\n' )[ 0 ] );
+			const first = msg.split( '\n' )[ 0 ];
+			errors.push(
+				multi
+					? sprintf(
+							/* translators: 1: line number, 2: parser error message. */
+							__( 'Line %1$d: %2$s', 'egyptian-hieroglyphs-mdc' ),
+							index + 1,
+							first
+					  )
+					: first
+			);
 		}
 	}
 
 	const joined = unicode.join( '\n' );
 	if ( /\uFFFD/.test( joined ) ) {
 		warnings.push(
-			'La conversión contiene signos no disponibles en Unicode (�). ' +
-				'Revisa los códigos MdC o edita la codificación Unicode directamente.'
+			__(
+				'The conversion contains signs that are not available in Unicode (�). Check the MdC codes or edit the Unicode encoding directly.',
+				'egyptian-hieroglyphs-mdc'
+			)
 		);
 	}
 

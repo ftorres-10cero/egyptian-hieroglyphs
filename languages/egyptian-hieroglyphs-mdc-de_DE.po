@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Egyptian Hieroglyphs (MdC) 1.5.9\n"
+"Project-Id-Version: Egyptian Hieroglyphs (MdC) 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/egyptian-hieroglyphs\n"
 "POT-Creation-Date: 2026-10-06T10:43:22+00:00\n"
 "PO-Revision-Date: 2026-10-06T10:43:22+00:00\n"
@@ -757,3 +757,80 @@ msgstr ""
 msgctxt "block keyword"
 msgid "transliteration"
 msgstr "Transliteration"
+
+msgid "God (nTr)"
+msgstr "Gott (nTr)"
+
+msgid "Life (anx)"
+msgstr "Leben (anx)"
+
+msgid "Life, prosperity, health"
+msgstr "Leben, Heil, Gesundheit"
+
+msgid "Cartouche of Thutmose III"
+msgstr "Kartusche Thutmosis’ III."
+
+msgid "Ramesses"
+msgstr "Ramses"
+
+msgid "Offering formula (Htp-di-nsw)"
+msgstr "Opferformel (Htp-di-nsw)"
+
+msgid "Click a sign or operator to insert it at the cursor position. You can keep typing in the block while this window is open."
+msgstr "Klicke auf ein Zeichen oder einen Operator, um es an der Cursorposition einzufügen. Du kannst im Block weiterschreiben, während dieses Fenster geöffnet ist."
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Open the sign composer"
+msgstr "Zeichen-Editor öffnen"
+
+msgid "Accessibility and caption"
+msgstr "Barrierefreiheit und Bildunterschrift"
+
+msgid "Alternative text"
+msgstr "Alternativtext"
+
+msgid "Read by screen readers instead of the hieroglyphs. If empty, the MdC transliteration is used."
+msgstr "Wird von Screenreadern anstelle der Hieroglyphen vorgelesen. Bleibt das Feld leer, wird die MdC-Transliteration verwendet."
+
+msgid "Caption (translation)"
+msgstr "Bildunterschrift (Übersetzung)"
+
+msgid "Optional text shown under the hieroglyphs, e.g. the translation."
+msgstr "Optionaler Text unter den Hieroglyphen, z. B. die Übersetzung."
+
+msgid "Sign composer"
+msgstr "Zeichen-Editor"
+
+msgid "Examples:"
+msgstr "Beispiele:"
+
+#, javascript-format
+msgid "Line %1$d: %2$s"
+msgstr "Zeile %1$d: %2$s"
+
+msgid "The conversion contains signs that are not available in Unicode (�). Check the MdC codes or edit the Unicode encoding directly."
+msgstr "Die Umwandlung enthält Zeichen, die in Unicode nicht verfügbar sind (�). Prüfe die MdC-Codes oder bearbeite die Unicode-Kodierung direkt."
+
+msgid "Egyptian hieroglyphs"
+msgstr "Ägyptische Hieroglyphen"
+
+#, php-format
+msgid "Egyptian hieroglyphs: %s"
+msgstr "Ägyptische Hieroglyphen: %s"
+
+msgid "Open the MdC to Unicode converter"
+msgstr "MdC-zu-Unicode-Konverter öffnen"
+
+msgid "Direction: left to right, right to left, or vertical (top to bottom / bottom to top)."
+msgstr "Richtung: von links nach rechts, von rechts nach links oder vertikal (von oben nach unten / von unten nach oben)."
+
+msgid "text"
+msgstr "Text"
+
+msgid "Alternative text for screen readers (default: the MdC transliteration)."
+msgstr "Alternativtext für Screenreader (Standard: die MdC-Transliteration)."
+
+msgid "Caption shown under the hieroglyphs (e.g. the translation)."
+msgstr "Bildunterschrift unter den Hieroglyphen (z. B. die Übersetzung)."

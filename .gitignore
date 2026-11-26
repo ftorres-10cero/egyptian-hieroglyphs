@@ -6,3 +6,6 @@ tools/post712-guia-columnas.txt
 tools/translit-map.json
 tools/signs-map.json
 tools/tabla-completa.json
+
+# Dependencias de build
+node_modules/

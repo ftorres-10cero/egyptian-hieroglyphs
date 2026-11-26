@@ -4,7 +4,7 @@ Tags: hieroglyphs, egyptian, egyptology, transliteration, shortcode
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.9
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,10 +75,27 @@ Only on pages that contain the block or the shortcode. The font (2.6 MB) and the
 
 == Upgrade Notice ==
 
+= 1.6.0 =
+Sign composer inside the block, accessible output with optional caption, lighter font (WOFF2) and deferred scripts. No more pop-up alerts or red parse errors for visitors.
+
 = 1.5.9 =
 English is now the source language; Spanish, French, German and Italian translations included.
 
 == Changelog ==
+
+= 1.6.0 =
+
+* New: sign composer inside the block (toolbar button or "Sign composer"), with Gardiner palette, search, MdC operators and insertion at the cursor.
+* New: quick examples in empty blocks (nTr, anx, cartouches, offering formula).
+* New: accessibility — the hieroglyphs are exposed as an image (`role="img"`) with an alternative text (by default the MdC transliteration) and an optional caption/translation, both in the block and in the `[hiero]` shortcode (`label` and `caption` attributes). Existing blocks remain valid.
+* New: `[hiero]` shortcode accepts vertical directions (`dir="vlr"` / `dir="vrl"`), as the block already did.
+* Improved: if a fragment cannot be parsed, visitors see the original text instead of a red "parse error" message.
+* Improved: the font-loading failure no longer shows a browser `alert()`; it is logged to the console.
+* Improved: editor errors now indicate the line number in multi-line texts.
+* Performance: the NewGardiner font is shipped as WOFF2 (1.5 MB instead of 2.6 MB) and the front-end scripts load with `defer`.
+* Performance: the editor detects new hieroglyph fragments with a MutationObserver instead of fixed timers.
+* Settings page: button to open the MdC → Unicode converter.
+* Hardening: the admin sign palette builds its buttons with DOM methods instead of `innerHTML`.
 
 = 1.5.9 =
 

@@ -772,3 +772,80 @@ msgstr ""
 msgctxt "block keyword"
 msgid "transliteration"
 msgstr ""
+
+msgid "God (nTr)"
+msgstr ""
+
+msgid "Life (anx)"
+msgstr ""
+
+msgid "Life, prosperity, health"
+msgstr ""
+
+msgid "Cartouche of Thutmose III"
+msgstr ""
+
+msgid "Ramesses"
+msgstr ""
+
+msgid "Offering formula (Htp-di-nsw)"
+msgstr ""
+
+msgid "Click a sign or operator to insert it at the cursor position. You can keep typing in the block while this window is open."
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Open the sign composer"
+msgstr ""
+
+msgid "Accessibility and caption"
+msgstr ""
+
+msgid "Alternative text"
+msgstr ""
+
+msgid "Read by screen readers instead of the hieroglyphs. If empty, the MdC transliteration is used."
+msgstr ""
+
+msgid "Caption (translation)"
+msgstr ""
+
+msgid "Optional text shown under the hieroglyphs, e.g. the translation."
+msgstr ""
+
+msgid "Sign composer"
+msgstr ""
+
+msgid "Examples:"
+msgstr ""
+
+#, javascript-format
+msgid "Line %1$d: %2$s"
+msgstr ""
+
+msgid "The conversion contains signs that are not available in Unicode (�). Check the MdC codes or edit the Unicode encoding directly."
+msgstr ""
+
+msgid "Egyptian hieroglyphs"
+msgstr ""
+
+#, php-format
+msgid "Egyptian hieroglyphs: %s"
+msgstr ""
+
+msgid "Open the MdC to Unicode converter"
+msgstr ""
+
+msgid "Direction: left to right, right to left, or vertical (top to bottom / bottom to top)."
+msgstr ""
+
+msgid "text"
+msgstr ""
+
+msgid "Alternative text for screen readers (default: the MdC transliteration)."
+msgstr ""
+
+msgid "Caption shown under the hieroglyphs (e.g. the translation)."
+msgstr ""

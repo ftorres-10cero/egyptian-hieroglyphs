@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Egyptian Hieroglyphs (MdC) 1.5.9\n"
+"Project-Id-Version: Egyptian Hieroglyphs (MdC) 1.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/egyptian-hieroglyphs\n"
 "POT-Creation-Date: 2026-10-06T10:43:22+00:00\n"
 "PO-Revision-Date: 2026-10-06T10:43:22+00:00\n"
@@ -757,3 +757,80 @@ msgstr ""
 msgctxt "block keyword"
 msgid "transliteration"
 msgstr "traslitterazione"
+
+msgid "God (nTr)"
+msgstr "Dio (nTr)"
+
+msgid "Life (anx)"
+msgstr "Vita (anx)"
+
+msgid "Life, prosperity, health"
+msgstr "Vita, prosperità, salute"
+
+msgid "Cartouche of Thutmose III"
+msgstr "Cartiglio di Thutmose III"
+
+msgid "Ramesses"
+msgstr "Ramesse"
+
+msgid "Offering formula (Htp-di-nsw)"
+msgstr "Formula d’offerta (Htp-di-nsw)"
+
+msgid "Click a sign or operator to insert it at the cursor position. You can keep typing in the block while this window is open."
+msgstr "Fai clic su un segno o un operatore per inserirlo nella posizione del cursore. Puoi continuare a scrivere nel blocco mentre questa finestra è aperta."
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Open the sign composer"
+msgstr "Apri il compositore di segni"
+
+msgid "Accessibility and caption"
+msgstr "Accessibilità e didascalia"
+
+msgid "Alternative text"
+msgstr "Testo alternativo"
+
+msgid "Read by screen readers instead of the hieroglyphs. If empty, the MdC transliteration is used."
+msgstr "Letto dai lettori di schermo al posto dei geroglifici. Se vuoto, si usa la traslitterazione MdC."
+
+msgid "Caption (translation)"
+msgstr "Didascalia (traduzione)"
+
+msgid "Optional text shown under the hieroglyphs, e.g. the translation."
+msgstr "Testo facoltativo mostrato sotto i geroglifici, ad esempio la traduzione."
+
+msgid "Sign composer"
+msgstr "Compositore di segni"
+
+msgid "Examples:"
+msgstr "Esempi:"
+
+#, javascript-format
+msgid "Line %1$d: %2$s"
+msgstr "Riga %1$d: %2$s"
+
+msgid "The conversion contains signs that are not available in Unicode (�). Check the MdC codes or edit the Unicode encoding directly."
+msgstr "La conversione contiene segni non disponibili in Unicode (�). Controlla i codici MdC o modifica direttamente la codifica Unicode."
+
+msgid "Egyptian hieroglyphs"
+msgstr "Geroglifici egizi"
+
+#, php-format
+msgid "Egyptian hieroglyphs: %s"
+msgstr "Geroglifici egizi: %s"
+
+msgid "Open the MdC to Unicode converter"
+msgstr "Apri il convertitore da MdC a Unicode"
+
+msgid "Direction: left to right, right to left, or vertical (top to bottom / bottom to top)."
+msgstr "Direzione: da sinistra a destra, da destra a sinistra o verticale (dall’alto in basso / dal basso in alto)."
+
+msgid "text"
+msgstr "testo"
+
+msgid "Alternative text for screen readers (default: the MdC transliteration)."
+msgstr "Testo alternativo per i lettori di schermo (predefinito: la traslitterazione MdC)."
+
+msgid "Caption shown under the hieroglyphs (e.g. the translation)."
+msgstr "Didascalia mostrata sotto i geroglifici (ad esempio la traduzione)."

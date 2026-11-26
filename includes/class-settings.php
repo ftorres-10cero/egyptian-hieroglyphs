@@ -77,9 +77,36 @@ class Settings {
 			true
 		);
 
+		$catalog = self::sign_catalog_json();
+		$i18n    = self::composer_i18n();
+		wp_add_inline_script(
+			'ftorres-hiero-composer',
+			'window.ftHieroSigns = ' . $catalog . ';' .
+			'window.ftHieroI18n = ' . wp_json_encode( $i18n ) . ';',
+			'before'
+		);
+	}
+
+	/**
+	 * Catálogo de signos (JSON) para el compositor.
+	 *
+	 * @return string JSON.
+	 */
+	public static function sign_catalog_json() {
 		$catalog_path = FT_HIERO_PLUGIN_DIR . 'assets/sign-catalog.json';
-		$catalog      = file_exists( $catalog_path ) ? file_get_contents( $catalog_path ) : '[]';
-		$i18n         = array(
+		$catalog      = file_exists( $catalog_path ) ? (string) file_get_contents( $catalog_path ) : '[]';
+		// Se reserializa para garantizar JSON válido (y escapado) al inyectarlo en un <script>.
+		$data = json_decode( $catalog, true );
+		return wp_json_encode( is_array( $data ) ? $data : array() );
+	}
+
+	/**
+	 * Textos traducibles del compositor (categorías de Gardiner incluidas).
+	 *
+	 * @return array
+	 */
+	public static function composer_i18n() {
+		return array(
 			'noSigns'         => __( 'No signs in this category.', 'egyptian-hieroglyphs-mdc' ),
 			'previewHint'     => __( 'The preview will appear here…', 'egyptian-hieroglyphs-mdc' ),
 			'converterMissing' => __( 'The MdC converter is not available.', 'egyptian-hieroglyphs-mdc' ),
@@ -111,12 +138,6 @@ class Settings {
 				'Y' => __( 'Writing, games and music', 'egyptian-hieroglyphs-mdc' ),
 				'Z' => __( 'Strokes and geometrical figures', 'egyptian-hieroglyphs-mdc' ),
 			),
-		);
-		wp_add_inline_script(
-			'ftorres-hiero-composer',
-			'window.ftHieroSigns = ' . $catalog . ';' .
-			'window.ftHieroI18n = ' . wp_json_encode( $i18n ) . ';',
-			'before'
 		);
 	}
 
@@ -217,6 +238,9 @@ class Settings {
 					'egyptian-hieroglyphs-mdc'
 				);
 				?>
+			</p>
+			<p>
+				<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . AdminTool::MENU_SLUG ) ); ?>"><?php esc_html_e( 'Open the MdC to Unicode converter', 'egyptian-hieroglyphs-mdc' ); ?></a>
 			</p>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'ft_hiero' ); ?>
@@ -619,11 +643,13 @@ class Settings {
 				<tr><td><code>fontsize</code></td><td>8–200</td><td><?php esc_html_e( 'Sign size (default: the one from settings).', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 				<tr><td><code>color</code></td><td>#rrggbb</td><td><?php esc_html_e( 'Sign color (empty = inherits the theme).', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 				<tr><td><code>align</code></td><td>left · center · right</td><td><?php esc_html_e( 'Block alignment.', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
-				<tr><td><code>dir</code></td><td>ltr · hrl</td><td><?php esc_html_e( 'Direction: left to right or right to left.', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
+				<tr><td><code>dir</code></td><td>ltr · hrl · vlr · vrl</td><td><?php esc_html_e( 'Direction: left to right, right to left, or vertical (top to bottom / bottom to top).', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 				<tr><td><code>sep</code></td><td>0 – 0.5</td><td><?php esc_html_e( 'Sign separation.', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 				<tr><td><code>shade</code></td><td>uniform · hatching</td><td><?php esc_html_e( 'Shading pattern for damaged signs.', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 				<tr><td><code>linesize</code></td><td>0.5 – 3</td><td><?php esc_html_e( 'Line height (multiplier).', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 				<tr><td><code>separated</code></td><td>true · false</td><td><?php esc_html_e( 'Allow line breaks in long fragments.', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
+				<tr><td><code>label</code></td><td><?php esc_html_e( 'text', 'egyptian-hieroglyphs-mdc' ); ?></td><td><?php esc_html_e( 'Alternative text for screen readers (default: the MdC transliteration).', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
+				<tr><td><code>caption</code></td><td><?php esc_html_e( 'text', 'egyptian-hieroglyphs-mdc' ); ?></td><td><?php esc_html_e( 'Caption shown under the hieroglyphs (e.g. the translation).', 'egyptian-hieroglyphs-mdc' ); ?></td></tr>
 			</tbody>
 		</table>
 

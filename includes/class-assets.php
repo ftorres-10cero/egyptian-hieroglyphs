@@ -17,7 +17,7 @@ class Assets {
 	/**
 	 * Evita encolar el frontend más de una vez por petición.
 	 *
-	 * @var bool
+	 * @var false|string false, 'runtime' o 'mdc'.
 	 */
 	private static $frontend_enqueued = false;
 
@@ -31,7 +31,10 @@ class Assets {
 			FT_HIERO_PLUGIN_URL . 'assets/hierojax.js',
 			array(),
 			FT_HIERO_VERSION,
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 
 		// Conversor MdC -> Unicode (solo editor/admin).
@@ -44,7 +47,10 @@ class Assets {
 			FT_HIERO_PLUGIN_URL . 'assets/mdcconversion.js',
 			array(),
 			FT_HIERO_VERSION,
-			true
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
 		);
 
 		// CSS de hierojax (editor y frontend).
@@ -100,6 +106,14 @@ class Assets {
 		);
 		wp_set_script_translations( 'ftorres-hiero-block', 'egyptian-hieroglyphs-mdc', FT_HIERO_PLUGIN_DIR . 'languages' );
 
+		// Catálogo de signos y categorías para el compositor del bloque.
+		wp_add_inline_script(
+			'ftorres-hiero-block',
+			'window.ftHieroSigns = ' . Settings::sign_catalog_json() . ';' .
+			'window.ftHieroI18n = ' . wp_json_encode( Settings::composer_i18n() ) . ';',
+			'before'
+		);
+
 		wp_enqueue_style(
 			'ftorres-hiero-block-editor',
 			FT_HIERO_PLUGIN_URL . 'build/index.css',
@@ -107,16 +121,18 @@ class Assets {
 			$asset['version']
 		);
 
-		// Procesa los spans .hierojax del contenido (p. ej. en el bloque Classic),
-		// para que los jeroglíficos se vean bien también en el editor.
+		// Procesa los spans .hierojax del contenido (p. ej. en el bloque Classic)
+		// para que los jeroglíficos se vean también en el editor. Un
+		// MutationObserver detecta los spans nuevos sin sondear con temporizadores.
 		wp_add_inline_script(
 			'ftorres-hiero-block',
-			'window.addEventListener("DOMContentLoaded",function(){' .
-				'var f=function(){if(typeof hierojax!=="undefined"){' .
-					'var p=false;document.querySelectorAll(".hierojax").forEach(function(s){if(!s.querySelector("svg")){p=true;}});' .
-					'if(p){hierojax.processFragments();}' .
-				'}};f();setTimeout(f,1500);setTimeout(f,4000);' .
-			'});',
+			'(function(){var t=null;function run(){t=null;if(typeof hierojax==="undefined"){return;}' .
+				'var p=false;document.querySelectorAll(".hierojax").forEach(function(s){' .
+					'if(!s.querySelector("svg")&&!s.closest(".ftorres-hiero-preview")&&!s.classList.contains("hierojax-error")){p=true;}});' .
+				'if(p){hierojax.processFragments();}}' .
+			'function later(){if(!t){t=setTimeout(run,300);}}' .
+			'window.addEventListener("DOMContentLoaded",function(){run();' .
+				'new MutationObserver(later).observe(document.body,{childList:true,subtree:true});});})();',
 			'after'
 		);
 	}
@@ -129,10 +145,19 @@ class Assets {
 	 *                        renderer completo de hierojax).
 	 */
 	public static function enqueue_frontend( $needs_mdc = false ) {
+		// Ya encolado: solo se cambia de runtime a conversor si ahora hace falta
+		// MdC (p. ej. tema de bloques que renderiza un bloque antes que un
+		// shortcode MdC). Nunca se cargan los dos: declaran las mismas clases.
 		if ( self::$frontend_enqueued ) {
+			if ( $needs_mdc && 'runtime' === self::$frontend_enqueued ) {
+				wp_dequeue_script( 'ftorres-hiero-runtime' );
+				wp_enqueue_script( 'ftorres-hiero-mdc' );
+				wp_add_inline_script( 'ftorres-hiero-mdc', self::frontend_process_script( true ), 'before' );
+				self::$frontend_enqueued = 'mdc';
+			}
 			return;
 		}
-		self::$frontend_enqueued = true;
+		self::$frontend_enqueued = $needs_mdc ? 'mdc' : 'runtime';
 
 		if ( ! wp_script_is( 'ftorres-hiero-runtime', 'registered' ) ) {
 			self::register();
@@ -144,14 +169,14 @@ class Assets {
 			wp_add_inline_script(
 				'ftorres-hiero-mdc',
 				self::frontend_process_script( true ),
-				'after'
+				'before'
 			);
 		} else {
 			wp_enqueue_script( 'ftorres-hiero-runtime' );
 			wp_add_inline_script(
 				'ftorres-hiero-runtime',
 				self::frontend_process_script( false ),
-				'after'
+				'before'
 			);
 		}
 
@@ -190,6 +215,8 @@ class Assets {
 			'shade'     => 'uniform',
 			'linesize'  => 1,
 			'separated' => false,
+			'label'     => '',
+			'caption'   => '',
 		);
 
 		$atts = shortcode_atts( $defaults, $atts, 'hiero' );
@@ -201,7 +228,7 @@ class Assets {
 
 		$fontsize  = max( 8, min( 200, absint( $atts['fontsize'] ) ) );
 		$align     = in_array( $atts['align'], array( 'left', 'center', 'right' ), true ) ? $atts['align'] : 'left';
-		$dir       = ( 'hrl' === $atts['dir'] ) ? 'hrl' : 'ltr';
+		$dir       = in_array( $atts['dir'], array( 'ltr', 'hrl', 'vlr', 'vrl' ), true ) ? $atts['dir'] : 'ltr';
 		$shade     = ( 'hatching' === $atts['shade'] ) ? 'hatching' : 'uniform';
 		$sep       = max( 0, min( 0.5, (float) $atts['sep'] ) );
 		$linesize  = max( 0.5, min( 3, (float) $atts['linesize'] ) );
@@ -217,8 +244,8 @@ class Assets {
 		$span_attrs .= ' data-sep="' . esc_attr( (string) $sep ) . '"';
 		$span_attrs .= ' data-linesize="' . esc_attr( (string) $linesize ) . '"';
 		$span_attrs .= ' data-shadepattern="' . esc_attr( $shade ) . '"';
-		if ( 'hrl' === $dir ) {
-			$span_attrs .= ' data-dir="hrl"';
+		if ( 'ltr' !== $dir ) {
+			$span_attrs .= ' data-dir="' . esc_attr( $dir ) . '"';
 		}
 		if ( $separated ) {
 			$span_attrs .= ' data-separated="true"';
@@ -228,7 +255,14 @@ class Assets {
 		$lines     = preg_split( '/\r\n|\r|\n/', $content );
 		$needs_mdc = false;
 		// Wrapper inline: se integra en la línea sin interrumpir el texto.
-		$html = '<span class="ftorres-hiero" style="display:inline-block;text-align:' . esc_attr( $align ) . ';">';
+		$label = trim( sanitize_text_field( (string) $atts['label'] ) );
+		if ( '' === $label ) {
+			$label = self::default_label( $content );
+		}
+		$caption = trim( sanitize_text_field( (string) $atts['caption'] ) );
+
+		$html  = '<span class="ftorres-hiero" style="display:inline-block;text-align:' . esc_attr( $align ) . ';">';
+		$html .= '<span role="img" aria-label="' . esc_attr( $label ) . '">';
 		foreach ( $lines as $line ) {
 			$line = trim( $line );
 			if ( '' === $line ) {
@@ -243,10 +277,70 @@ class Assets {
 			}
 		}
 		$html .= '</span>';
+		if ( '' !== $caption ) {
+			$html .= '<span class="ftorres-hiero-caption">' . esc_html( $caption ) . '</span>';
+		}
+		$html .= '</span>';
 
 		self::enqueue_frontend( $needs_mdc );
 
 		return $html;
+	}
+
+	/**
+	 * Texto alternativo por defecto: la transliteración MdC (o un texto genérico
+	 * si el contenido ya es Unicode jeroglífico, que los lectores de pantalla no leen).
+	 *
+	 * @param string $content Contenido (MdC o Unicode), una o varias líneas.
+	 * @return string
+	 */
+	public static function default_label( $content ) {
+		$content = trim( preg_replace( '/\s+/u', ' ', (string) $content ) );
+		if ( '' === $content || self::looks_like_unicode( $content ) ) {
+			return __( 'Egyptian hieroglyphs', 'egyptian-hieroglyphs-mdc' );
+		}
+		/* translators: %s: MdC transliteration of the hieroglyphic text. */
+		return sprintf( __( 'Egyptian hieroglyphs: %s', 'egyptian-hieroglyphs-mdc' ), $content );
+	}
+
+	/**
+	 * Accesibilidad y pie del bloque, añadidos al renderizar (no cambia el HTML
+	 * guardado, así que los bloques existentes siguen siendo válidos).
+	 *
+	 * @param string $block_content HTML del bloque.
+	 * @param array  $block         Datos del bloque.
+	 * @return string
+	 */
+	public static function render_block_a11y( $block_content, $block ) {
+		if ( empty( $block['blockName'] ) || 'egyptian-hieroglyphs/hiero' !== $block['blockName'] || '' === trim( (string) $block_content ) ) {
+			return $block_content;
+		}
+		$attrs   = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+		$label   = isset( $attrs['label'] ) ? trim( sanitize_text_field( (string) $attrs['label'] ) ) : '';
+		$caption = isset( $attrs['caption'] ) ? trim( sanitize_text_field( (string) $attrs['caption'] ) ) : '';
+		if ( '' === $label ) {
+			$label = self::default_label( isset( $attrs['mdc'] ) ? (string) $attrs['mdc'] : '' );
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $block_content );
+		if ( $tags->next_tag( array( 'class_name' => 'ftorres-hiero' ) ) ) {
+			$tags->set_attribute( 'role', 'img' );
+			$tags->set_attribute( 'aria-label', $label );
+			$block_content = $tags->get_updated_html();
+		}
+
+		if ( '' !== $caption ) {
+			$align = isset( $attrs['textAlign'] ) && in_array( $attrs['textAlign'], array( 'left', 'center', 'right' ), true ) ? $attrs['textAlign'] : 'left';
+			$pos   = strrpos( $block_content, '</div>' );
+			if ( false !== $pos ) {
+				$block_content = substr( $block_content, 0, $pos ) .
+					'</div><p class="ftorres-hiero-caption" style="text-align:' . esc_attr( $align ) . '">' . esc_html( $caption ) . '</p>' .
+					substr( $block_content, $pos + 6 );
+				// El pie queda fuera del contenedor role="img" para que se lea como texto.
+				$block_content = '<div class="ftorres-hiero-figure">' . $block_content . '</div>';
+			}
+		}
+		return $block_content;
 	}
 
 	/**
@@ -262,22 +356,21 @@ class Assets {
 	/**
 	 * Script inline que fija la URL absoluta de la fuente NewGardiner.
 	 *
-	 * Usa la fuente empaquetada si existe; si no (p. ej. instalaciones que no
+	 * Usa la fuente empaquetada (WOFF2, convertida del OTF original; OFL 1.1) si existe; si no (p. ej. instalaciones que no
 	 * pudieron incluir el .otf por límites de subida), cae a la copia oficial
 	 * en la página de proyecto de HieroJax.
 	 *
 	 * @return string
 	 */
 	private static function font_url_inline_script() {
-		if ( file_exists( FT_HIERO_PLUGIN_DIR . 'assets/fonts/NewGardiner.otf' ) ) {
-			$font_url = esc_url_raw(
-				plugins_url( 'assets/fonts/NewGardiner.otf', FT_HIERO_PLUGIN_FILE )
-			);
+		if ( file_exists( FT_HIERO_PLUGIN_DIR . 'assets/fonts/NewGardiner.woff2' ) ) {
+			$font = 'url(' . esc_url_raw( plugins_url( 'assets/fonts/NewGardiner.woff2', FT_HIERO_PLUGIN_FILE ) ) . ') format("woff2")';
 		} else {
-			$font_url = 'https://nederhof.github.io/hierojax/NewGardiner.otf';
+			$font = 'url(https://nederhof.github.io/hierojax/NewGardiner.otf) format("opentype")';
 		}
-		return 'window.ftorresHieroFontUrl = ' . wp_json_encode( 'url(' . $font_url . ')' ) . ';';
+		return 'window.ftorresHieroFontUrl = ' . wp_json_encode( $font ) . ';';
 	}
+
 
 	/**
 	 * Script inline que procesa los fragmentos hierojax al cargar la página.

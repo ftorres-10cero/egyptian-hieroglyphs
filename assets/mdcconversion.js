@@ -4580,7 +4580,7 @@ class HieroJax {
 		if (this.nFonts == this.nFontsLoaded) {
 			f();
 		} else if (c > 40) {
-			alert('Seems unable to load fonts; perhaps try again later?');
+			console.warn('[Egyptian Hieroglyphs] Seems unable to load fonts; perhaps try again later?');
 		} else {
 			const wait = c == 0 ? 5 : c == 1 ? 50 : c < 5 ? 100 : 1000;
 			setTimeout(function(){ hierojax.waitForFonts(f, c+1); }, wait);
@@ -4617,7 +4617,7 @@ class HieroJax {
 			var fragment = syntax.parse(txt);
 		} catch (err) {
 			console.log('Parse error:\n' + txt + err);
-			elem.innerHTML = '<span style="font-size: 20px; color: red;">parse error; see log</span>';
+			elem.textContent = txt; elem.classList.add('hierojax-error');
 			return;
 		}
 		var options = {};

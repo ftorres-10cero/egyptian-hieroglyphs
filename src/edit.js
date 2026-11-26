@@ -12,16 +12,25 @@ import { useEffect, useRef, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import {
 	BaseControl,
+	Button,
 	ColorPalette,
 	Notice,
 	PanelBody,
 	RangeControl,
 	SelectControl,
+	TextControl,
 	TextareaControl,
 	ToggleControl,
+	ToolbarButton,
+	ToolbarGroup,
 } from '@wordpress/components';
-import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import {
+	BlockControls,
+	InspectorControls,
+	useBlockProps,
+} from '@wordpress/block-editor';
 import { getHierojax, mdcToUnicode } from './mdc-converter';
+import Composer, { EXAMPLES } from './composer';
 
 const SHADE_OPTIONS = [
 	{ label: __( 'Uniform', 'egyptian-hieroglyphs-mdc' ), value: 'uniform' },
@@ -90,12 +99,54 @@ export default function Edit( { attributes, setAttributes } ) {
 		linesize,
 		separated,
 		showSource,
+		label,
+		caption,
 	} = attributes;
 
 	const previewRef = useRef( null );
 	const [ errors, setErrors ] = useState( [] );
 	const [ warnings, setWarnings ] = useState( [] );
 	const [ showUnicode, setShowUnicode ] = useState( false );
+	const [ composerOpen, setComposerOpen ] = useState( false );
+	const mdcRef = useRef( null );
+	// Última selección conocida del campo MdC (null = nunca tuvo el foco → al final).
+	const lastSel = useRef( null );
+	const rememberSel = ( event ) => {
+		lastSel.current = [ event.target.selectionStart, event.target.selectionEnd ];
+	};
+
+	/**
+	 * Inserta texto en el campo MdC en la posición del cursor.
+	 *
+	 * @param {string}  text    Texto a insertar.
+	 * @param {?number} caret   Posición del cursor dentro del texto insertado.
+	 * @param {boolean} isSign  Si es un signo: añade "-" si va pegado a otro.
+	 */
+	const insertMdc = ( text, caret = null, isSign = false ) => {
+		const current = mdc || '';
+		const sel = lastSel.current || [ current.length, current.length ];
+		const start = Math.min( sel[ 0 ], current.length );
+		const end = Math.min( sel[ 1 ], current.length );
+		let piece = text;
+		let lead = 0;
+		if ( isSign && /[A-Za-z0-9]$/.test( current.slice( 0, start ) ) ) {
+			piece = '-' + piece;
+			lead = 1;
+		}
+		if ( isSign && /^[A-Za-z0-9]/.test( current.slice( end ) ) ) {
+			piece = piece + '-';
+		}
+		const next = current.slice( 0, start ) + piece + current.slice( end );
+		setAttributes( { mdc: next } );
+		const pos = start + ( caret === null ? piece.length : lead + caret );
+		lastSel.current = [ pos, pos ];
+		window.requestAnimationFrame( () => {
+			if ( mdcRef.current ) {
+				mdcRef.current.focus();
+				mdcRef.current.setSelectionRange( pos, pos );
+			}
+		} );
+	};
 
 	const blockProps = useBlockProps( {
 		style: { textAlign },
@@ -180,6 +231,23 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	return (
 		<>
+			{ ! showSource && (
+				<BlockControls>
+					<ToolbarGroup>
+						<ToolbarButton
+							icon="grid-view"
+							label={ __( 'Open the sign composer', 'egyptian-hieroglyphs-mdc' ) }
+							onClick={ () => setComposerOpen( true ) }
+						/>
+					</ToolbarGroup>
+				</BlockControls>
+			) }
+			{ composerOpen && (
+				<Composer
+					onInsert={ insertMdc }
+					onClose={ () => setComposerOpen( false ) }
+				/>
+			) }
 			<InspectorControls>
 				<PanelBody
 					title={ __( 'Display options', 'egyptian-hieroglyphs-mdc' ) }
@@ -247,6 +315,32 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody
+					title={ __( 'Accessibility and caption', 'egyptian-hieroglyphs-mdc' ) }
+					initialOpen={ false }
+				>
+					<TextControl
+						__nextHasNoMarginBottom
+						label={ __( 'Alternative text', 'egyptian-hieroglyphs-mdc' ) }
+						help={ __(
+							'Read by screen readers instead of the hieroglyphs. If empty, the MdC transliteration is used.',
+							'egyptian-hieroglyphs-mdc'
+						) }
+						value={ label }
+						onChange={ ( value ) => setAttributes( { label: value } ) }
+					/>
+					<TextControl
+						__nextHasNoMarginBottom
+						label={ __( 'Caption (translation)', 'egyptian-hieroglyphs-mdc' ) }
+						help={ __(
+							'Optional text shown under the hieroglyphs, e.g. the translation.',
+							'egyptian-hieroglyphs-mdc'
+						) }
+						value={ caption }
+						onChange={ ( value ) => setAttributes( { caption: value } ) }
+					/>
+				</PanelBody>
+
+				<PanelBody
 					title={ __( 'Advanced', 'egyptian-hieroglyphs-mdc' ) }
 					initialOpen={ false }
 				>
@@ -294,6 +388,10 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				) : (
 					<TextareaControl
+						ref={ mdcRef }
+						onSelect={ rememberSel }
+						onKeyUp={ rememberSel }
+						onClick={ rememberSel }
 						label={ __( 'Text in MdC notation', 'egyptian-hieroglyphs-mdc' ) }
 						help={ __(
 							'Sign codes (nTr, ra, anx…) with separators: ":" (vertical), "*" (horizontal), "-" (juxtaposition). Cartouches with "<" and ">" (e.g. <- mn-xpr-ra ->). Full guide in Settings → Egyptian Hieroglyphs.',
@@ -303,6 +401,33 @@ export default function Edit( { attributes, setAttributes } ) {
 						onChange={ ( value ) => setAttributes( { mdc: value } ) }
 						rows={ 5 }
 					/>
+				) }
+
+				{ ! showSource && (
+					<div className="ft-hiero-editor-actions">
+						<Button
+							variant="secondary"
+							size="small"
+							icon="grid-view"
+							onClick={ () => setComposerOpen( true ) }
+						>
+							{ __( 'Sign composer', 'egyptian-hieroglyphs-mdc' ) }
+						</Button>
+						{ ! ( mdc && mdc.trim() ) && (
+							<span className="ft-hiero-examples">
+								<span>{ __( 'Examples:', 'egyptian-hieroglyphs-mdc' ) }</span>
+								{ EXAMPLES.map( ( ex ) => (
+									<Button
+										key={ ex.mdc }
+										variant="link"
+										onClick={ () => setAttributes( { mdc: ex.mdc } ) }
+									>
+										{ ex.label }
+									</Button>
+								) ) }
+							</span>
+						) }
+					</div>
 				) }
 
 				{ errors.length > 0 && (
@@ -337,6 +462,9 @@ export default function Edit( { attributes, setAttributes } ) {
 						) )
 					) }
 				</div>
+				{ caption && caption.trim() && (
+					<p className="ftorres-hiero-caption">{ caption }</p>
+				) }
 			</div>
 		</>
 	);
