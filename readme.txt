@@ -30,7 +30,7 @@ Type a phrase in [Manuel de Codage (MdC)](https://en.wikipedia.org/wiki/Manuel_d
 
 **Source code and build:** the block editor script in `build/` is compiled from the human-readable sources in `src/` (included in this plugin) with [@wordpress/scripts](https://www.npmjs.com/package/@wordpress/scripts). The full source, including the build tooling, is publicly available at [github.com/ftorres-10cero/egyptian-hieroglyphs](https://github.com/ftorres-10cero/egyptian-hieroglyphs). To rebuild: `npm install && npm run build`. Third-party files in `assets/` (`hierojax.js`, `hierojax.css`, `mdcconversion.js`, NewGardiner font) are unminified upstream files from [HieroJax](https://github.com/nederhof/hierojax) and [NewGardiner](https://github.com/nederhof/newgardiner).
 
-The plugin's home page, with a live demo, is at [ftorres.es](https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/).
+The plugin's home page, with a live demo, is at [ftorres.es](https://www.ftorres.es/mis-proyectos/jeroglificos-egipcios-prueba-del-plugin-mdc/).
 
 == Installation ==
 

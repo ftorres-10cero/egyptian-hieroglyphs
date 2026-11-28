@@ -9,7 +9,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Egyptian Hieroglyphs (MdC)
- * Plugin URI:        https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/
+ * Plugin URI:        https://www.ftorres.es/mis-proyectos/jeroglificos-egipcios-prueba-del-plugin-mdc/
  * Description:       Renders Egyptian hieroglyphs from Manuel de Codage (MdC) transliteration as SVG, using HieroJax and the NewGardiner font. Includes a Gutenberg block and a shortcode.
  * Version:           1.6.0
  * Requires at least: 6.6
@@ -154,7 +154,7 @@ function ft_hiero_plugin_action_links( $links ) {
 	);
 	$website  = sprintf(
 		'<a href="%s" target="_blank" rel="noopener">%s</a>',
-		esc_url( 'https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/' ),
+		esc_url( 'https://www.ftorres.es/mis-proyectos/jeroglificos-egipcios-prueba-del-plugin-mdc/' ),
 		esc_html__( 'Website', 'egyptian-hieroglyphs-mdc' )
 	);
 
