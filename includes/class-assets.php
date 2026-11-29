@@ -60,6 +60,9 @@ class Assets {
 			array(),
 			FT_HIERO_VERSION
 		);
+		// Los jeroglíficos se maquetan siempre LTR (data-dir decide la lectura):
+		// sin esto se recortan en paneles y temas RTL (árabe, hebreo…).
+		wp_add_inline_style( 'ftorres-hiero-css', '.hierojax{direction:ltr;unicode-bidi:isolate}' );
 
 		// La fuente NewGardiner se carga con URL absoluta (ver VENDOR-NOTES.md).
 		wp_add_inline_script(

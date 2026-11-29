@@ -389,6 +389,8 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				) : (
 					<TextareaControl
+						className="ft-hiero-mdc-input"
+						dir="ltr"
 						ref={ mdcRef }
 						onSelect={ rememberSel }
 						onKeyUp={ rememberSel }

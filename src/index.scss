@@ -4,6 +4,13 @@
 
 // Los textareas de codificación Unicode muestran los jeroglíficos con la
 // fuente NewGardiner (cargada por hierojax.css en el editor).
+/* El MdC es código: siempre LTR, también en paneles RTL. */
+.ft-hiero-mdc-input .components-textarea-control__input {
+	direction: ltr;
+	text-align: left;
+	font-family: Menlo, Consolas, monospace;
+}
+
 .ft-hiero-unicode-input .components-textarea-control__input {
 	font-family: 'Hieroglyphic', serif;
 	font-size: 18px;

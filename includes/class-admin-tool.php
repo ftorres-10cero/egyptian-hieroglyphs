@@ -94,7 +94,7 @@ class AdminTool {
 
 			<div id="ft-hiero-converter">
 				<h2><?php esc_html_e( 'Text in MdC', 'egyptian-hieroglyphs-mdc' ); ?></h2>
-				<textarea id="ft-hiero-input" rows="6" class="large-text code" spellcheck="false">nTr:r&#10;<- mn-xpr-ra ->&#10;ra:Z1*t:Z1</textarea>
+				<textarea id="ft-hiero-input" dir="ltr" rows="6" class="large-text code" spellcheck="false">nTr:r&#10;<- mn-xpr-ra ->&#10;ra:Z1*t:Z1</textarea>
 				<p>
 					<button type="button" id="ft-hiero-convert" class="button button-primary">
 						<?php esc_html_e( 'Convert', 'egyptian-hieroglyphs-mdc' ); ?>
@@ -108,7 +108,7 @@ class AdminTool {
 				<div id="ft-hiero-preview" style="font-size:36px; padding:1em; background:#fff; border:1px solid #ccd0d4;"></div>
 
 				<h2><?php esc_html_e( 'Unicode encoding', 'egyptian-hieroglyphs-mdc' ); ?></h2>
-				<textarea id="ft-hiero-output" rows="6" class="large-text code" readonly spellcheck="false"></textarea>
+				<textarea id="ft-hiero-output" dir="ltr" rows="6" class="large-text code" readonly spellcheck="false"></textarea>
 				<p>
 					<button type="button" id="ft-hiero-copy" class="button">
 						<?php esc_html_e( 'Copy to clipboard', 'egyptian-hieroglyphs-mdc' ); ?>

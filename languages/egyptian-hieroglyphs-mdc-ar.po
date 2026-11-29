@@ -1,0 +1,851 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Egyptian Hieroglyphs (MdC) 1.6.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/egyptian-hieroglyphs-mdc\n"
+"POT-Creation-Date: 2026-10-06T10:43:22+00:00\n"
+"PO-Revision-Date: 2026-11-29T12:00:00+00:00\n"
+"Last-Translator: ftorres.es\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: egyptian-hieroglyphs-mdc\n"
+
+#. Plugin Name of the plugin
+#: egyptian-hieroglyphs.php
+#: includes/class-settings.php:129
+#: includes/class-settings.php:340
+msgid "Egyptian Hieroglyphs (MdC)"
+msgstr "الهيروغليفية المصرية (MdC)"
+
+#. Plugin URI of the plugin
+#: egyptian-hieroglyphs.php
+msgid "https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/"
+msgstr "https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/"
+
+#. Description of the plugin
+#: egyptian-hieroglyphs.php
+msgid "Renders Egyptian hieroglyphs from Manuel de Codage (MdC) transliteration as SVG, using HieroJax and the NewGardiner font. Includes a Gutenberg block and a shortcode."
+msgstr "يعرض الكتابة الهيروغليفية المصرية انطلاقًا من نقحرة Manuel de Codage (MdC) بصيغة SVG، باستخدام HieroJax وخط NewGardiner. يتضمن مكوّن Gutenberg ورمزًا قصيرًا."
+
+#. Author of the plugin
+#: egyptian-hieroglyphs.php
+msgid "ftorres.es"
+msgstr "ftorres.es"
+
+#. Author URI of the plugin
+#: egyptian-hieroglyphs.php
+msgid "https://www.ftorres.es"
+msgstr "https://www.ftorres.es"
+
+#: egyptian-hieroglyphs.php:150
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: egyptian-hieroglyphs.php:155
+msgid "Website"
+msgstr "الموقع"
+
+#: includes/class-admin-tool.php:43
+msgid "MdC Converter (hieroglyphs)"
+msgstr "محوّل MdC (الهيروغليفية)"
+
+#: includes/class-admin-tool.php:44
+msgid "MdC Converter"
+msgstr "محوّل MdC"
+
+#: includes/class-admin-tool.php:85
+msgid "Manuel de Codage (MdC) to hieroglyphic Unicode converter"
+msgstr "محوّل Manuel de Codage (MdC) إلى ترميز Unicode الهيروغليفي"
+
+#: includes/class-admin-tool.php:88
+msgid "Type a phrase in MdC notation (one fragment per line) and convert it to the Unicode encoding rendered by hierojax. Use the result in the [hiero] shortcode or as a reference for the block."
+msgstr "اكتب عبارة بترميز MdC (مقطع واحد في كل سطر) وحوّلها إلى ترميز Unicode الذي يعرضه hierojax. استخدم النتيجة في الرمز القصير [hiero] أو كمرجع للمكوّن."
+
+#: includes/class-admin-tool.php:96
+msgid "Text in MdC"
+msgstr "النص بترميز MdC"
+
+#: includes/class-admin-tool.php:100
+msgid "Convert"
+msgstr "تحويل"
+
+#: includes/class-admin-tool.php:107
+msgid "Preview"
+msgstr "معاينة"
+
+#: includes/class-admin-tool.php:110
+msgid "Unicode encoding"
+msgstr "ترميز Unicode"
+
+#: includes/class-admin-tool.php:114
+#: assets/admin-converter.js:95
+msgid "Copy to clipboard"
+msgstr "نسخ إلى الحافظة"
+
+#: includes/class-settings.php:83
+msgid "No signs in this category."
+msgstr "لا توجد علامات في هذه الفئة."
+
+#: includes/class-settings.php:84
+msgid "The preview will appear here…"
+msgstr "ستظهر المعاينة هنا…"
+
+#: includes/class-settings.php:85
+msgid "The MdC converter is not available."
+msgstr "محوّل MdC غير متاح."
+
+#: includes/class-settings.php:88
+msgid "Man and his occupations"
+msgstr "الرجل ومهنه"
+
+#: includes/class-settings.php:89
+msgid "Woman and her occupations"
+msgstr "المرأة ومهنها"
+
+#: includes/class-settings.php:90
+msgid "Deities and beings"
+msgstr "الآلهة والكائنات"
+
+#: includes/class-settings.php:91
+msgid "Parts of the human body"
+msgstr "أجزاء جسم الإنسان"
+
+#: includes/class-settings.php:92
+msgid "Mammals"
+msgstr "الثدييات"
+
+#: includes/class-settings.php:93
+msgid "Parts of mammals"
+msgstr "أجزاء الثدييات"
+
+#: includes/class-settings.php:94
+msgid "Birds"
+msgstr "الطيور"
+
+#: includes/class-settings.php:95
+msgid "Parts of birds"
+msgstr "أجزاء الطيور"
+
+#: includes/class-settings.php:96
+msgid "Amphibians and reptiles"
+msgstr "البرمائيات والزواحف"
+
+#: includes/class-settings.php:97
+msgid "Fishes and parts of fishes"
+msgstr "الأسماك وأجزاؤها"
+
+#: includes/class-settings.php:98
+msgid "Invertebrates"
+msgstr "اللافقاريات"
+
+#: includes/class-settings.php:99
+msgid "Trees and plants"
+msgstr "الأشجار والنباتات"
+
+#: includes/class-settings.php:100
+msgid "Sky, earth and water"
+msgstr "السماء والأرض والماء"
+
+#: includes/class-settings.php:101
+msgid "Buildings and parts of buildings"
+msgstr "المباني وأجزاؤها"
+
+#: includes/class-settings.php:102
+msgid "Ships and parts of ships"
+msgstr "السفن وأجزاؤها"
+
+#: includes/class-settings.php:103
+msgid "Furniture and utensils"
+msgstr "الأثاث والأدوات"
+
+#: includes/class-settings.php:104
+msgid "Temple furniture and sacred emblems"
+msgstr "أثاث المعابد والشعارات المقدسة"
+
+#: includes/class-settings.php:105
+msgid "Crowns, dress and weapons"
+msgstr "التيجان والملابس والأسلحة"
+
+#: includes/class-settings.php:106
+msgid "Warfare and hunting"
+msgstr "الحرب والصيد"
+
+#: includes/class-settings.php:107
+msgid "Agriculture, crafts and professions"
+msgstr "الزراعة والحرف والمهن"
+
+#: includes/class-settings.php:108
+msgid "Rope, fibre, baskets and vessels"
+msgstr "الحبال والألياف والسلال والأوعية"
+
+#: includes/class-settings.php:109
+msgid "Vessels of stone and earthenware"
+msgstr "أوعية الحجر والفخار"
+
+#: includes/class-settings.php:110
+msgid "Loaves and cakes"
+msgstr "الأرغفة والكعك"
+
+#: includes/class-settings.php:111
+msgid "Writing, games and music"
+msgstr "الكتابة والألعاب والموسيقى"
+
+#: includes/class-settings.php:112
+msgid "Strokes and geometrical figures"
+msgstr "الخطوط والأشكال الهندسية"
+
+#: includes/class-settings.php:130
+msgid "Egyptian Hieroglyphs"
+msgstr "الهيروغليفية المصرية"
+
+#: includes/class-settings.php:212
+msgid "Egyptian Hieroglyphs (MdC) — settings"
+msgstr "الهيروغليفية المصرية (MdC) — الإعدادات"
+
+#: includes/class-settings.php:215
+msgid "Defaults applied to new blocks and the [hiero] shortcode. Each block can customize size and color individually."
+msgstr "القيم الافتراضية المطبّقة على المكوّنات الجديدة والرمز القصير [hiero]. يمكن تخصيص الحجم واللون لكل مكوّن على حدة."
+
+#: includes/class-settings.php:227
+#: build/index.js:1
+msgid "Sign size"
+msgstr "حجم العلامة"
+
+#: includes/class-settings.php:236
+msgid "Height of the signs in pixels (8–200)."
+msgstr "ارتفاع العلامات بالبكسل (8–200)."
+
+#: includes/class-settings.php:243
+#: build/index.js:1
+msgid "Sign color"
+msgstr "لون العلامة"
+
+#: includes/class-settings.php:253
+msgid "Color in hexadecimal format. Empty = inherits the theme color."
+msgstr "اللون بالصيغة الست عشرية. فارغ = يرث لون القالب."
+
+#: includes/class-settings.php:277
+#: includes/class-settings.php:594
+msgid "MdC text composer"
+msgstr "مُنشئ نصوص MdC"
+
+#: includes/class-settings.php:280
+msgid "Pick signs from the palette (Gardiner list) and use the buttons to insert cartouches, quadrats, groups and separators. The resulting text can be used directly in the block or in the [hiero] shortcode."
+msgstr "اختر العلامات من اللوحة (قائمة غاردنر) واستخدم الأزرار لإدراج الخراطيش والمربعات والمجموعات والفواصل. يمكن استخدام النص الناتج مباشرة في المكوّن أو في الرمز القصير [hiero]."
+
+#: includes/class-settings.php:289
+msgid "Insert an empty cartouche"
+msgstr "إدراج خرطوش فارغ"
+
+#: includes/class-settings.php:289
+msgid "Cartouche"
+msgstr "خرطوش"
+
+#: includes/class-settings.php:290
+msgid "Open a cartouche"
+msgstr "فتح خرطوش"
+
+#: includes/class-settings.php:290
+msgid "Open cartouche"
+msgstr "فتح الخرطوش"
+
+#: includes/class-settings.php:291
+msgid "Close a cartouche"
+msgstr "إغلاق خرطوش"
+
+#: includes/class-settings.php:291
+msgid "Close cartouche"
+msgstr "إغلاق الخرطوش"
+
+#: includes/class-settings.php:292
+msgid "Insert a shen ring"
+msgstr "إدراج حلقة شن"
+
+#: includes/class-settings.php:292
+msgid "Shen"
+msgstr "شن"
+
+#: includes/class-settings.php:293
+msgid "Vertical quadrat (stacks signs)"
+msgstr "مربع عمودي (تكديس العلامات)"
+
+#: includes/class-settings.php:293
+msgid "Quadrat «:»"
+msgstr "مربع «:»"
+
+#: includes/class-settings.php:294
+msgid "Horizontal group"
+msgstr "مجموعة أفقية"
+
+#: includes/class-settings.php:294
+msgid "Group «*»"
+msgstr "مجموعة «*»"
+
+#: includes/class-settings.php:295
+msgid "Juxtaposes signs"
+msgstr "يضع العلامات متجاورة"
+
+#: includes/class-settings.php:295
+msgid "Juxta «-»"
+msgstr "تجاور «-»"
+
+#: includes/class-settings.php:296
+#: includes/class-settings.php:410
+msgid "Separates words"
+msgstr "يفصل الكلمات"
+
+#: includes/class-settings.php:296
+msgid "Space"
+msgstr "مسافة"
+
+#: includes/class-settings.php:297
+#: includes/class-settings.php:415
+msgid "Ends the current fragment"
+msgstr "ينهي المقطع الحالي"
+
+#: includes/class-settings.php:297
+msgid "End frag. «!»"
+msgstr "نهاية المقطع «!»"
+
+#: includes/class-settings.php:298
+msgid "Marks the text red"
+msgstr "يلوّن النص بالأحمر"
+
+#: includes/class-settings.php:298
+msgid "Red «\\red»"
+msgstr "أحمر «\\red»"
+
+#: includes/class-settings.php:299
+msgid "New line (fragment)"
+msgstr "سطر جديد (مقطع)"
+
+#: includes/class-settings.php:299
+msgid "New line"
+msgstr "سطر جديد"
+
+#: includes/class-settings.php:306
+msgid "Search code or transliteration…"
+msgstr "ابحث عن رمز أو نقحرة…"
+
+#: includes/class-settings.php:311
+#: build/index.js:1
+msgid "Text in MdC notation"
+msgstr "النص بترميز MdC"
+
+#: includes/class-settings.php:313
+msgid "nTr anx"
+msgstr "nTr anx"
+
+#: includes/class-settings.php:315
+msgid "Copy MdC"
+msgstr "نسخ MdC"
+
+#: includes/class-settings.php:316
+msgid "Copy Unicode"
+msgstr "نسخ Unicode"
+
+#: includes/class-settings.php:317
+msgid "Clear"
+msgstr "مسح"
+
+#: includes/class-settings.php:331
+msgid "Help"
+msgstr "مساعدة"
+
+#: includes/class-settings.php:333
+msgid "How to write hieroglyphs"
+msgstr "كيف تكتب الهيروغليفية"
+
+#. translators: %s is the block name.
+#: includes/class-settings.php:339
+#, php-format
+msgid "In the post editor, add the \"%s\" block."
+msgstr "في محرر المقالات، أضف المكوّن \"%s\"."
+
+#: includes/class-settings.php:346
+msgid "Type the sign codes in the \"MdC notation\" box, combining them with the separators from the reference below."
+msgstr "اكتب رموز العلامات في مربع \"ترميز MdC\" واجمعها بالفواصل الموضحة في المرجع أدناه."
+
+#: includes/class-settings.php:354
+msgid "The preview renders instantly. In the block sidebar adjust size, color, direction, separation and shading."
+msgstr "تظهر المعاينة فورًا. اضبط الحجم واللون والاتجاه والتباعد والتظليل من الشريط الجانبي للمكوّن."
+
+#: includes/class-settings.php:362
+msgid "Publish the post: the hieroglyphs render as crisp, scalable, selectable SVG for your readers."
+msgstr "انشر المقالة: تظهر الهيروغليفية لقرّائك بصيغة SVG واضحة وقابلة للتكبير والتحديد."
+
+#: includes/class-settings.php:371
+msgid "Signs follow the Gardiner list: each has a code (e.g. nTr = god, ra = sun) combined with separators to build quadrats, groups and words."
+msgstr "تتبع العلامات قائمة غاردنر: لكل علامة رمز (مثل nTr = إله، ra = شمس) يُجمع مع الفواصل لتكوين المربعات والمجموعات والكلمات."
+
+#: includes/class-settings.php:378
+msgid "Syntax reference (tags)"
+msgstr "مرجع الصياغة (الوسوم)"
+
+#: includes/class-settings.php:382
+#: includes/class-settings.php:463
+#: includes/class-settings.php:534
+msgid "Tag"
+msgstr "الوسم"
+
+#: includes/class-settings.php:383
+#: includes/class-settings.php:464
+#: includes/class-settings.php:535
+msgid "What it does"
+msgstr "الوظيفة"
+
+#: includes/class-settings.php:384
+msgid "Example"
+msgstr "مثال"
+
+#: includes/class-settings.php:390
+msgid "Code of a sign (Gardiner list). Without a separator, signs follow each other on the line."
+msgstr "رمز علامة (قائمة غاردنر). من دون فاصل تتوالى العلامات على السطر."
+
+#: includes/class-settings.php:395
+msgid "Stacks signs vertically (quadrat)"
+msgstr "يكدّس العلامات عموديًا (مربع)"
+
+#: includes/class-settings.php:400
+msgid "Groups signs horizontally"
+msgstr "يجمع العلامات أفقيًا"
+
+#: includes/class-settings.php:405
+msgid "Juxtaposes signs on the same line"
+msgstr "يضع العلامات متجاورة على السطر نفسه"
+
+#: includes/class-settings.php:409
+msgid "space"
+msgstr "مسافة"
+
+#: includes/class-settings.php:420
+msgid "Cartouche / enclosure"
+msgstr "خرطوش / إطار"
+
+#: includes/class-settings.php:425
+#: includes/class-settings.php:496
+msgid "Shen ring"
+msgstr "حلقة شن"
+
+#: includes/class-settings.php:430
+msgid "Overlays one sign on another"
+msgstr "يضع علامة فوق أخرى"
+
+#: includes/class-settings.php:435
+msgid "Rotates the previous sign (suffix after the sign)"
+msgstr "يدوّر العلامة السابقة (لاحقة بعد العلامة)"
+
+#: includes/class-settings.php:440
+msgid "Marks the text red (papyri; suffix)"
+msgstr "يلوّن النص بالأحمر (البرديات؛ لاحقة)"
+
+#: includes/class-settings.php:445
+msgid "Literal brackets (not a cartouche)"
+msgstr "أقواس حرفية (ليست خرطوشًا)"
+
+#: includes/class-settings.php:451
+msgid "Cartouches (all variants)"
+msgstr "الخراطيش (جميع الأشكال)"
+
+#: includes/class-settings.php:454
+msgid "Cartouches (royal names inside an oval) are written with the < and > enclosures. The oval adapts to the content: if you stack signs with \":\", the cartouche becomes vertical."
+msgstr "تُكتب الخراطيش (الأسماء الملكية داخل شكل بيضاوي) بالإطارين < و >. يتكيّف الشكل البيضاوي مع المحتوى: إذا كدّست العلامات بـ \":\" يصبح الخرطوش عموديًا."
+
+#: includes/class-settings.php:465
+#: includes/class-settings.php:536
+#: includes/class-settings.php:577
+msgid "Result"
+msgstr "النتيجة"
+
+#: includes/class-settings.php:471
+msgid "Simple cartouche"
+msgstr "خرطوش بسيط"
+
+#: includes/class-settings.php:476
+msgid "Cartouche with a royal name (Menkheperre)"
+msgstr "خرطوش باسم ملكي (من خبر رع)"
+
+#: includes/class-settings.php:481
+msgid "Cartouche with a quadrat (taller)"
+msgstr "خرطوش بمربع (أطول)"
+
+#: includes/class-settings.php:486
+msgid "VERTICAL CARTOUCHE: stacked signs; the oval grows taller"
+msgstr "خرطوش عمودي: علامات مكدّسة؛ يطول الشكل البيضاوي"
+
+#: includes/class-settings.php:491
+msgid "Cartouche with two juxtaposed words"
+msgstr "خرطوش بكلمتين متجاورتين"
+
+#: includes/class-settings.php:501
+msgid "Walled enclosure"
+msgstr "إطار مسوّر"
+
+#: includes/class-settings.php:506
+msgid "Cartouche, H variant"
+msgstr "خرطوش، شكل H"
+
+#: includes/class-settings.php:511
+msgid "Cartouche with an initial sign inside (phonetic complement: s, b, h, 1…)"
+msgstr "خرطوش بعلامة أولى في داخله (متمم صوتي: s، b، h، 1…)"
+
+#: includes/class-settings.php:516
+msgid "Cartouche with initial b"
+msgstr "خرطوش يبدأ بـ b"
+
+#: includes/class-settings.php:522
+msgid "Orientation, rotation and shading"
+msgstr "الاتجاه والتدوير والتظليل"
+
+#: includes/class-settings.php:525
+msgid "To change the orientation of the whole line, use the block's \"Direction\" option (right to left, like classical Egyptian). To rotate or shade a single sign, the modifiers go AFTER the sign (suffix):"
+msgstr "لتغيير اتجاه السطر كله استخدم خيار \"الاتجاه\" في المكوّن (من اليمين إلى اليسار كما في المصرية الكلاسيكية). لتدوير علامة واحدة أو تظليلها توضع المعدِّلات بعد العلامة (لاحقة):"
+
+#: includes/class-settings.php:542
+msgid "Rotates the previous sign (font variants)"
+msgstr "يدوّر العلامة السابقة (أشكال الخط)"
+
+#: includes/class-settings.php:547
+msgid "Rotates the previous sign 90°, 180° or 270°"
+msgstr "يدوّر العلامة السابقة 90° أو 180° أو 270°"
+
+#: includes/class-settings.php:552
+msgid "Horizontal, vertical and reordering transpositions"
+msgstr "تبديلات أفقية وعمودية وإعادة ترتيب"
+
+#: includes/class-settings.php:557
+msgid "Shades the previous sign (1-4 = corners)"
+msgstr "يظلّل العلامة السابقة (1-4 = الزوايا)"
+
+#. translators: %s is an example.
+#: includes/class-settings.php:566
+#, php-format
+msgid "You can also mark a fragment in red (papyri) by typing %s at the end of the text."
+msgstr "يمكنك أيضًا تلوين مقطع بالأحمر (البرديات) بكتابة %s في نهاية النص."
+
+#: includes/class-settings.php:572
+msgid "Complete examples"
+msgstr "أمثلة كاملة"
+
+#: includes/class-settings.php:576
+msgid "MdC text"
+msgstr "نص MdC"
+
+#. translators: %s is the composer tool name.
+#: includes/class-settings.php:593
+#, php-format
+msgid "If you don't remember the Unicode encoding of a fragment, use the %s on this same page to compose the text and copy it."
+msgstr "إذا لم تتذكر ترميز Unicode لمقطع ما، فاستخدم %s في هذه الصفحة نفسها لتكوين النص ونسخه."
+
+#: includes/class-settings.php:599
+msgid "Shortcode [hiero]"
+msgstr "الرمز القصير [hiero]"
+
+#: includes/class-settings.php:602
+msgid "The shortcode is used in the classic editor. It accepts MdC transliteration directly (converted on the fly) or Unicode hieroglyphic encoding, and flows inline with the text:"
+msgstr "يُستخدم الرمز القصير في المحرر الكلاسيكي. يقبل نقحرة MdC مباشرة (تُحوَّل فورًا) أو ترميز Unicode الهيروغليفي، ويندمج داخل النص:"
+
+#: includes/class-settings.php:608
+msgid "The king [hiero]ra-ms-sw[/hiero] built a temple.   ← MdC, converted automatically"
+msgstr "The king [hiero]ra-ms-sw[/hiero] built a temple.   ← MdC، يُحوَّل تلقائيًا"
+
+#: includes/class-settings.php:613
+msgid "Attribute"
+msgstr "الخاصية"
+
+#: includes/class-settings.php:614
+msgid "Values"
+msgstr "القيم"
+
+#: includes/class-settings.php:615
+msgid "Description"
+msgstr "الوصف"
+
+#: includes/class-settings.php:619
+msgid "Sign size (default: the one from settings)."
+msgstr "حجم العلامة (الافتراضي: المحدد في الإعدادات)."
+
+#: includes/class-settings.php:620
+msgid "Sign color (empty = inherits the theme)."
+msgstr "لون العلامة (فارغ = يرث لون القالب)."
+
+#: includes/class-settings.php:621
+msgid "Block alignment."
+msgstr "محاذاة المكوّن."
+
+#: includes/class-settings.php:622
+msgid "Direction: left to right or right to left."
+msgstr "الاتجاه: من اليسار إلى اليمين أو من اليمين إلى اليسار."
+
+#: includes/class-settings.php:623
+msgid "Sign separation."
+msgstr "التباعد بين العلامات."
+
+#: includes/class-settings.php:624
+msgid "Shading pattern for damaged signs."
+msgstr "نمط التظليل للعلامات التالفة."
+
+#: includes/class-settings.php:625
+msgid "Line height (multiplier)."
+msgstr "ارتفاع السطر (مُضاعِف)."
+
+#: includes/class-settings.php:626
+msgid "Allow line breaks in long fragments."
+msgstr "السماح بفواصل الأسطر في المقاطع الطويلة."
+
+#: includes/class-settings.php:630
+msgid "Tips and FAQ"
+msgstr "نصائح وأسئلة شائعة"
+
+#. translators: %s is a path.
+#: includes/class-settings.php:636
+#, php-format
+msgid "The NewGardiner font is served from the plugin itself. If the host prevented including it (upload limit), the plugin loads it automatically from the official HieroJax CDN (%s)."
+msgstr "يُقدَّم خط NewGardiner من الإضافة نفسها. إذا منعت الاستضافة تضمينه (حد الرفع)، تحمّله الإضافة تلقائيًا من شبكة HieroJax الرسمية (%s)."
+
+#: includes/class-settings.php:643
+msgid "If an MdC code is not yet encoded in Unicode, the preview shows the � character and the editor warns. Check the code or use the manual Unicode encoding."
+msgstr "إذا لم يكن رمز MdC مرمّزًا بعد في Unicode، تعرض المعاينة الحرف � وينبّه المحرر. راجع الرمز أو استخدم ترميز Unicode اليدوي."
+
+#: includes/class-settings.php:651
+msgid "Scripts and the font are only loaded on pages containing hieroglyphs, so the rest of the site stays fast."
+msgstr "لا تُحمَّل السكربتات والخط إلا في الصفحات التي تحتوي على الهيروغليفية، فيبقى باقي الموقع سريعًا."
+
+#. translators: %s is a menu path.
+#: includes/class-settings.php:661
+msgid "Each block can be customized individually from its options panel; the defaults on this page only affect new blocks and the shortcode."
+msgstr "يمكن تخصيص كل مكوّن على حدة من لوحة خياراته؛ القيم الافتراضية في هذه الصفحة تؤثر فقط في المكوّنات الجديدة وفي الرمز القصير."
+
+#: includes/class-settings.php:668
+msgid "Credits"
+msgstr "شكر وتقدير"
+
+#. translators: %1$s and %2$s are project names with links.
+#: includes/class-settings.php:673
+#, php-format
+msgid "Rendering engine and converter: %1$s (GPL-3.0). Font: %2$s (SIL OFL 1.1). Both by Mark-Jan Nederhof (University of St Andrews)."
+msgstr "محرك العرض والمحوّل: %1$s (GPL-3.0). الخط: %2$s (SIL OFL 1.1). كلاهما من عمل Mark-Jan Nederhof (جامعة سانت أندروز)."
+
+#: assets/admin-converter.js:64
+msgid "The conversion contains signs not yet available in Unicode (�). Check the MdC codes."
+msgstr "يحتوي التحويل على علامات غير متاحة بعد في Unicode (�). راجع رموز MdC."
+
+#: build/index.js:1
+msgid "Uniform"
+msgstr "موحّد"
+
+#: build/index.js:1
+msgid "Hatching"
+msgstr "تهشير"
+
+#: build/index.js:1
+msgid "Left to right"
+msgstr "من اليسار إلى اليمين"
+
+#: build/index.js:1
+msgid "Right to left (hieroglyphic)"
+msgstr "من اليمين إلى اليسار (هيروغليفي)"
+
+#: build/index.js:1
+msgid "Vertical (top → bottom)"
+msgstr "عمودي (من الأعلى ← إلى الأسفل)"
+
+#: build/index.js:1
+msgid "Vertical (bottom → top)"
+msgstr "عمودي (من الأسفل ← إلى الأعلى)"
+
+#: build/index.js:1
+msgid "Left"
+msgstr "يسار"
+
+#: build/index.js:1
+msgid "Center"
+msgstr "وسط"
+
+#: build/index.js:1
+msgid "Right"
+msgstr "يمين"
+
+#: build/index.js:1
+msgid "Display options"
+msgstr "خيارات العرض"
+
+#: build/index.js:1
+msgid "Alignment"
+msgstr "المحاذاة"
+
+#: build/index.js:1
+msgid "Direction"
+msgstr "الاتجاه"
+
+#: build/index.js:1
+msgid "Classical Egyptian is read from right to left; the vertical direction (vlr) draws cartouches vertically."
+msgstr "تُقرأ المصرية الكلاسيكية من اليمين إلى اليسار؛ الاتجاه العمودي (vlr) يرسم الخراطيش عموديًا."
+
+#: build/index.js:1
+msgid "Sign separation"
+msgstr "التباعد بين العلامات"
+
+#: build/index.js:1
+msgid "Line height"
+msgstr "ارتفاع السطر"
+
+#: build/index.js:1
+msgid "Shading"
+msgstr "التظليل"
+
+#: build/index.js:1
+msgid "Allow long lines to break"
+msgstr "السماح بتقسيم الأسطر الطويلة"
+
+#: build/index.js:1
+msgid "Advanced"
+msgstr "متقدّم"
+
+#: build/index.js:1
+msgid "Edit the Unicode encoding directly"
+msgstr "تحرير ترميز Unicode مباشرة"
+
+#: build/index.js:1
+msgid "Useful for cartouches or other details the automatic conversion does not preserve."
+msgstr "مفيد للخراطيش أو تفاصيل أخرى لا يحافظ عليها التحويل التلقائي."
+
+#: build/index.js:1
+msgid "View Unicode encoding"
+msgstr "عرض ترميز Unicode"
+
+#: build/index.js:1
+msgid "Generated Unicode encoding"
+msgstr "ترميز Unicode المُولَّد"
+
+#: build/index.js:1
+msgid "Unicode encoding (advanced)"
+msgstr "ترميز Unicode (متقدّم)"
+
+#: build/index.js:1
+msgid "Type the hieroglyphic Unicode encoding directly (U+13000+ characters and quadrat controls)."
+msgstr "اكتب ترميز Unicode الهيروغليفي مباشرة (محارف U+13000 فما فوق وعناصر التحكم في المربعات)."
+
+#: build/index.js:1
+msgid "Sign codes (nTr, ra, anx…) with separators: \":\" (vertical), \"*\" (horizontal), \"-\" (juxtaposition). Cartouches with \"<\" and \">\" (e.g. <- mn-xpr-ra ->). Full guide in Settings → Egyptian Hieroglyphs."
+msgstr "رموز العلامات (nTr، ra، anx…) مع الفواصل: \":\" (عمودي)، \"*\" (أفقي)، \"-\" (تجاور). الخراطيش بـ \"<\" و \">\" (مثل <- mn-xpr-ra ->). الدليل الكامل في الإعدادات ← الهيروغليفية المصرية."
+
+#: build/index.js:1
+msgid "The preview will appear here. Type an MdC phrase above."
+msgstr "ستظهر المعاينة هنا. اكتب عبارة MdC في الأعلى."
+
+#: build/block.json
+msgctxt "block title"
+msgid "Egyptian Hieroglyphs (MdC)"
+msgstr "الهيروغليفية المصرية (MdC)"
+
+#: build/block.json
+msgctxt "block description"
+msgid "Renders Egyptian hieroglyphs from Manuel de Codage (MdC) notation, using HieroJax and the NewGardiner font."
+msgstr "يعرض الهيروغليفية المصرية انطلاقًا من ترميز Manuel de Codage (MdC)، باستخدام HieroJax وخط NewGardiner."
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "hieroglyph"
+msgstr "هيروغليفية"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "egyptian"
+msgstr "مصري"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "egyptology"
+msgstr "علم المصريات"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "mdc"
+msgstr "mdc"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "transliteration"
+msgstr "نقحرة"
+
+msgid "God (nTr)"
+msgstr "إله (nTr)"
+
+msgid "Life (anx)"
+msgstr "حياة (anx)"
+
+msgid "Life, prosperity, health"
+msgstr "حياة، رخاء، صحة"
+
+msgid "Cartouche of Thutmose III"
+msgstr "خرطوش تحتمس الثالث"
+
+msgid "Ramesses"
+msgstr "رمسيس"
+
+msgid "Offering formula (Htp-di-nsw)"
+msgstr "صيغة القرابين (Htp-di-nsw)"
+
+msgid "Click a sign or operator to insert it at the cursor position. You can keep typing in the block while this window is open."
+msgstr "انقر علامة أو عاملًا لإدراجه في موضع المؤشر. يمكنك مواصلة الكتابة في المكوّن والنافذة مفتوحة."
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "Open the sign composer"
+msgstr "فتح مُنشئ العلامات"
+
+msgid "Accessibility and caption"
+msgstr "إمكانية الوصول والتسمية التوضيحية"
+
+msgid "Alternative text"
+msgstr "النص البديل"
+
+msgid "Read by screen readers instead of the hieroglyphs. If empty, the MdC transliteration is used."
+msgstr "تقرؤه قارئات الشاشة بدلًا من الهيروغليفية. إذا كان فارغًا تُستخدم نقحرة MdC."
+
+msgid "Caption (translation)"
+msgstr "التسمية التوضيحية (الترجمة)"
+
+msgid "Optional text shown under the hieroglyphs, e.g. the translation."
+msgstr "نص اختياري يظهر أسفل الهيروغليفية، مثل الترجمة."
+
+msgid "Sign composer"
+msgstr "مُنشئ العلامات"
+
+msgid "Examples:"
+msgstr "أمثلة:"
+
+#, javascript-format
+msgid "Line %1$d: %2$s"
+msgstr "السطر %1$d: %2$s"
+
+msgid "The conversion contains signs that are not available in Unicode (�). Check the MdC codes or edit the Unicode encoding directly."
+msgstr "يحتوي التحويل على علامات غير متاحة في Unicode (�). راجع رموز MdC أو حرّر ترميز Unicode مباشرة."
+
+msgid "Egyptian hieroglyphs"
+msgstr "هيروغليفية مصرية"
+
+#, php-format
+msgid "Egyptian hieroglyphs: %s"
+msgstr "هيروغليفية مصرية: %s"
+
+msgid "Open the MdC to Unicode converter"
+msgstr "فتح محوّل MdC إلى Unicode"
+
+msgid "Direction: left to right, right to left, or vertical (top to bottom / bottom to top)."
+msgstr "الاتجاه: من اليسار إلى اليمين، أو من اليمين إلى اليسار، أو عمودي (من الأعلى إلى الأسفل / من الأسفل إلى الأعلى)."
+
+msgid "text"
+msgstr "نص"
+
+msgid "Alternative text for screen readers (default: the MdC transliteration)."
+msgstr "نص بديل لقارئات الشاشة (الافتراضي: نقحرة MdC)."
+
+msgid "Caption shown under the hieroglyphs (e.g. the translation)."
+msgstr "تسمية توضيحية تظهر أسفل الهيروغليفية (مثل الترجمة)."

@@ -4,7 +4,7 @@ Tags: hieroglyphs, egyptian, egyptology, mdc, transliteration, block, shortcode,
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,11 +79,17 @@ El inglés pasa a ser el idioma fuente; se incluyen traducciones al español, fr
 
 == Changelog ==
 
+= 1.6.2 =
+
+* Nuevo: traducciones al árabe (ar) y al japonés (ja).
+* Corregido: el título, la descripción y las palabras clave del bloque salían siempre en inglés en el editor; ahora siguen el idioma del panel.
+* Corregido: paneles de derecha a izquierda (árabe, hebreo…): los jeroglíficos ya no se recortan y los campos MdC se mantienen de izquierda a derecha.
+
 = 1.6.1 =
 
 * Corregido: la vista previa del bloque en el editor apilaba en vertical el texto de izquierda a derecha (el editor enviaba `data-dir="ltr"`, que HieroJax no reconoce). El contenido guardado no se veía afectado.
 * Corregido: en WordPress 6.3+ (lienzo del editor en iframe) la vista previa usaba una fuente de reserva porque la hoja de estilos de HieroJax y la fuente NewGardiner no se cargaban dentro del lienzo.
-* Documentación: capturas y banner nuevos; idiomas incluidos (inglés, español, francés, alemán e italiano) en la descripción.
+* Documentación: capturas y banner nuevos; idiomas incluidos (inglés, español, francés, alemán, italiano, árabe y japonés) en la descripción.
 
 = 1.5.9 =
 

@@ -333,7 +333,7 @@ class Settings {
 
 				<div class="composer-workspace">
 					<label for="ft-hiero-composer-mdc"><strong><?php esc_html_e( 'Text in MdC notation', 'egyptian-hieroglyphs-mdc' ); ?></strong></label>
-					<textarea id="ft-hiero-composer-mdc" rows="5"
+					<textarea id="ft-hiero-composer-mdc" dir="ltr" rows="5"
 						placeholder="<?php esc_attr_e( 'nTr anx', 'egyptian-hieroglyphs-mdc' ); ?>"></textarea>
 					<div class="composer-actions">
 						<button type="button" class="button" id="ft-hiero-copy-mdc"><?php esc_html_e( 'Copy MdC', 'egyptian-hieroglyphs-mdc' ); ?></button>

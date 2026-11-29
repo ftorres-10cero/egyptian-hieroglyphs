@@ -6,6 +6,14 @@
 	// El contenedor hereda la alineación de texto (left/center/right).
 }
 
+/* Los jeroglíficos se maquetan siempre de izquierda a derecha; la dirección
+   de lectura la decide data-dir. Evita recortes en sitios RTL (árabe…). */
+.ftorres-hiero .hierojax,
+.ftorres-hiero-preview .hierojax {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
 .ftorres-hiero .hierojax {
 	// hierojax define display:inline-block; aquí solo ajustamos el margen.
 	margin: 0.1em 0.05em;
