@@ -1,0 +1,851 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Egyptian Hieroglyphs (MdC) 1.6.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/egyptian-hieroglyphs-mdc\n"
+"POT-Creation-Date: 2026-10-06T10:43:22+00:00\n"
+"PO-Revision-Date: 2026-11-29T12:00:00+00:00\n"
+"Last-Translator: ftorres.es\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: egyptian-hieroglyphs-mdc\n"
+
+#. Plugin Name of the plugin
+#: egyptian-hieroglyphs.php
+#: includes/class-settings.php:129
+#: includes/class-settings.php:340
+msgid "Egyptian Hieroglyphs (MdC)"
+msgstr "埃及象形文字 (MdC)"
+
+#. Plugin URI of the plugin
+#: egyptian-hieroglyphs.php
+msgid "https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/"
+msgstr "https://www.ftorres.es/miscelanea/jeroglificos-egipcios-prueba-del-plugin-mdc/"
+
+#. Description of the plugin
+#: egyptian-hieroglyphs.php
+msgid "Renders Egyptian hieroglyphs from Manuel de Codage (MdC) transliteration as SVG, using HieroJax and the NewGardiner font. Includes a Gutenberg block and a shortcode."
+msgstr "将 Manuel de Codage (MdC) 转写渲染为 SVG 格式的埃及象形文字，使用 HieroJax 和 NewGardiner 字体。包含一个古腾堡区块和一个简码。"
+
+#. Author of the plugin
+#: egyptian-hieroglyphs.php
+msgid "ftorres.es"
+msgstr "ftorres.es"
+
+#. Author URI of the plugin
+#: egyptian-hieroglyphs.php
+msgid "https://www.ftorres.es"
+msgstr "https://www.ftorres.es"
+
+#: egyptian-hieroglyphs.php:150
+msgid "Settings"
+msgstr "设置"
+
+#: egyptian-hieroglyphs.php:155
+msgid "Website"
+msgstr "网站"
+
+#: includes/class-admin-tool.php:43
+msgid "MdC Converter (hieroglyphs)"
+msgstr "MdC 转换器（象形文字）"
+
+#: includes/class-admin-tool.php:44
+msgid "MdC Converter"
+msgstr "MdC 转换器"
+
+#: includes/class-admin-tool.php:85
+msgid "Manuel de Codage (MdC) to hieroglyphic Unicode converter"
+msgstr "Manuel de Codage (MdC) 转象形文字 Unicode 转换器"
+
+#: includes/class-admin-tool.php:88
+msgid "Type a phrase in MdC notation (one fragment per line) and convert it to the Unicode encoding rendered by hierojax. Use the result in the [hiero] shortcode or as a reference for the block."
+msgstr "以 MdC 记法输入短语（每行一个片段），并将其转换为 hierojax 渲染的 Unicode 编码。可将结果用于 [hiero] 简码，或作为区块的参考。"
+
+#: includes/class-admin-tool.php:96
+msgid "Text in MdC"
+msgstr "MdC 文本"
+
+#: includes/class-admin-tool.php:100
+msgid "Convert"
+msgstr "转换"
+
+#: includes/class-admin-tool.php:107
+msgid "Preview"
+msgstr "预览"
+
+#: includes/class-admin-tool.php:110
+msgid "Unicode encoding"
+msgstr "Unicode 编码"
+
+#: includes/class-admin-tool.php:114
+#: assets/admin-converter.js:95
+msgid "Copy to clipboard"
+msgstr "复制到剪贴板"
+
+#: includes/class-settings.php:83
+msgid "No signs in this category."
+msgstr "此分类中没有符号。"
+
+#: includes/class-settings.php:84
+msgid "The preview will appear here…"
+msgstr "预览将显示在这里…"
+
+#: includes/class-settings.php:85
+msgid "The MdC converter is not available."
+msgstr "MdC 转换器不可用。"
+
+#: includes/class-settings.php:88
+msgid "Man and his occupations"
+msgstr "男人及其职业"
+
+#: includes/class-settings.php:89
+msgid "Woman and her occupations"
+msgstr "女人及其职业"
+
+#: includes/class-settings.php:90
+msgid "Deities and beings"
+msgstr "神祇与生灵"
+
+#: includes/class-settings.php:91
+msgid "Parts of the human body"
+msgstr "人体部位"
+
+#: includes/class-settings.php:92
+msgid "Mammals"
+msgstr "哺乳动物"
+
+#: includes/class-settings.php:93
+msgid "Parts of mammals"
+msgstr "哺乳动物的部位"
+
+#: includes/class-settings.php:94
+msgid "Birds"
+msgstr "鸟类"
+
+#: includes/class-settings.php:95
+msgid "Parts of birds"
+msgstr "鸟类的部位"
+
+#: includes/class-settings.php:96
+msgid "Amphibians and reptiles"
+msgstr "两栖与爬行动物"
+
+#: includes/class-settings.php:97
+msgid "Fishes and parts of fishes"
+msgstr "鱼类及其部位"
+
+#: includes/class-settings.php:98
+msgid "Invertebrates"
+msgstr "无脊椎动物"
+
+#: includes/class-settings.php:99
+msgid "Trees and plants"
+msgstr "树木与植物"
+
+#: includes/class-settings.php:100
+msgid "Sky, earth and water"
+msgstr "天空、大地与水"
+
+#: includes/class-settings.php:101
+msgid "Buildings and parts of buildings"
+msgstr "建筑及其部位"
+
+#: includes/class-settings.php:102
+msgid "Ships and parts of ships"
+msgstr "船只及其部位"
+
+#: includes/class-settings.php:103
+msgid "Furniture and utensils"
+msgstr "家具与器具"
+
+#: includes/class-settings.php:104
+msgid "Temple furniture and sacred emblems"
+msgstr "神庙器物与神圣标志"
+
+#: includes/class-settings.php:105
+msgid "Crowns, dress and weapons"
+msgstr "王冠、服饰与武器"
+
+#: includes/class-settings.php:106
+msgid "Warfare and hunting"
+msgstr "战争与狩猎"
+
+#: includes/class-settings.php:107
+msgid "Agriculture, crafts and professions"
+msgstr "农业、手工艺与职业"
+
+#: includes/class-settings.php:108
+msgid "Rope, fibre, baskets and vessels"
+msgstr "绳索、纤维、篮筐与容器"
+
+#: includes/class-settings.php:109
+msgid "Vessels of stone and earthenware"
+msgstr "石器与陶器"
+
+#: includes/class-settings.php:110
+msgid "Loaves and cakes"
+msgstr "面包与糕点"
+
+#: includes/class-settings.php:111
+msgid "Writing, games and music"
+msgstr "书写、游戏与音乐"
+
+#: includes/class-settings.php:112
+msgid "Strokes and geometrical figures"
+msgstr "笔画与几何图形"
+
+#: includes/class-settings.php:130
+msgid "Egyptian Hieroglyphs"
+msgstr "埃及象形文字"
+
+#: includes/class-settings.php:212
+msgid "Egyptian Hieroglyphs (MdC) — settings"
+msgstr "埃及象形文字 (MdC) — 设置"
+
+#: includes/class-settings.php:215
+msgid "Defaults applied to new blocks and the [hiero] shortcode. Each block can customize size and color individually."
+msgstr "应用于新区块和 [hiero] 简码的默认值。每个区块都可以单独调整大小和颜色。"
+
+#: includes/class-settings.php:227
+#: build/index.js:1
+msgid "Sign size"
+msgstr "符号大小"
+
+#: includes/class-settings.php:236
+msgid "Height of the signs in pixels (8–200)."
+msgstr "符号高度（像素，8–200）。"
+
+#: includes/class-settings.php:243
+#: build/index.js:1
+msgid "Sign color"
+msgstr "符号颜色"
+
+#: includes/class-settings.php:253
+msgid "Color in hexadecimal format. Empty = inherits the theme color."
+msgstr "十六进制颜色。留空 = 继承主题颜色。"
+
+#: includes/class-settings.php:277
+#: includes/class-settings.php:594
+msgid "MdC text composer"
+msgstr "MdC 文本编辑器"
+
+#: includes/class-settings.php:280
+msgid "Pick signs from the palette (Gardiner list) and use the buttons to insert cartouches, quadrats, groups and separators. The resulting text can be used directly in the block or in the [hiero] shortcode."
+msgstr "从符号面板（加德纳符号表）中选择符号，并用按钮插入王名圈、方块、组合和分隔符。生成的文本可直接用于区块或 [hiero] 简码。"
+
+#: includes/class-settings.php:289
+msgid "Insert an empty cartouche"
+msgstr "插入空白王名圈"
+
+#: includes/class-settings.php:289
+msgid "Cartouche"
+msgstr "王名圈"
+
+#: includes/class-settings.php:290
+msgid "Open a cartouche"
+msgstr "开始王名圈"
+
+#: includes/class-settings.php:290
+msgid "Open cartouche"
+msgstr "开始王名圈"
+
+#: includes/class-settings.php:291
+msgid "Close a cartouche"
+msgstr "结束王名圈"
+
+#: includes/class-settings.php:291
+msgid "Close cartouche"
+msgstr "结束王名圈"
+
+#: includes/class-settings.php:292
+msgid "Insert a shen ring"
+msgstr "插入申环"
+
+#: includes/class-settings.php:292
+msgid "Shen"
+msgstr "申环"
+
+#: includes/class-settings.php:293
+msgid "Vertical quadrat (stacks signs)"
+msgstr "纵向方块（堆叠符号）"
+
+#: includes/class-settings.php:293
+msgid "Quadrat «:»"
+msgstr "方块「:」"
+
+#: includes/class-settings.php:294
+msgid "Horizontal group"
+msgstr "横向组合"
+
+#: includes/class-settings.php:294
+msgid "Group «*»"
+msgstr "组合「*」"
+
+#: includes/class-settings.php:295
+msgid "Juxtaposes signs"
+msgstr "并列符号"
+
+#: includes/class-settings.php:295
+msgid "Juxta «-»"
+msgstr "并列「-」"
+
+#: includes/class-settings.php:296
+#: includes/class-settings.php:410
+msgid "Separates words"
+msgstr "分隔单词"
+
+#: includes/class-settings.php:296
+msgid "Space"
+msgstr "空格"
+
+#: includes/class-settings.php:297
+#: includes/class-settings.php:415
+msgid "Ends the current fragment"
+msgstr "结束当前片段"
+
+#: includes/class-settings.php:297
+msgid "End frag. «!»"
+msgstr "结束片段「!」"
+
+#: includes/class-settings.php:298
+msgid "Marks the text red"
+msgstr "将文本标为红色"
+
+#: includes/class-settings.php:298
+msgid "Red «\\red»"
+msgstr "红色「\\red」"
+
+#: includes/class-settings.php:299
+msgid "New line (fragment)"
+msgstr "换行（片段）"
+
+#: includes/class-settings.php:299
+msgid "New line"
+msgstr "换行"
+
+#: includes/class-settings.php:306
+msgid "Search code or transliteration…"
+msgstr "搜索代码或转写…"
+
+#: includes/class-settings.php:311
+#: build/index.js:1
+msgid "Text in MdC notation"
+msgstr "MdC 记法文本"
+
+#: includes/class-settings.php:313
+msgid "nTr anx"
+msgstr "nTr anx"
+
+#: includes/class-settings.php:315
+msgid "Copy MdC"
+msgstr "复制 MdC"
+
+#: includes/class-settings.php:316
+msgid "Copy Unicode"
+msgstr "复制 Unicode"
+
+#: includes/class-settings.php:317
+msgid "Clear"
+msgstr "清除"
+
+#: includes/class-settings.php:331
+msgid "Help"
+msgstr "帮助"
+
+#: includes/class-settings.php:333
+msgid "How to write hieroglyphs"
+msgstr "如何书写象形文字"
+
+#. translators: %s is the block name.
+#: includes/class-settings.php:339
+#, php-format
+msgid "In the post editor, add the \"%s\" block."
+msgstr "在文章编辑器中添加「%s」区块。"
+
+#: includes/class-settings.php:346
+msgid "Type the sign codes in the \"MdC notation\" box, combining them with the separators from the reference below."
+msgstr "在「MdC 记法」框中输入符号代码，并用下方参考中的分隔符组合它们。"
+
+#: includes/class-settings.php:354
+msgid "The preview renders instantly. In the block sidebar adjust size, color, direction, separation and shading."
+msgstr "预览即时显示。在区块侧边栏中调整大小、颜色、方向、间距和阴影。"
+
+#: includes/class-settings.php:362
+msgid "Publish the post: the hieroglyphs render as crisp, scalable, selectable SVG for your readers."
+msgstr "发布文章：象形文字将以清晰、可缩放、可选中的 SVG 呈现给读者。"
+
+#: includes/class-settings.php:371
+msgid "Signs follow the Gardiner list: each has a code (e.g. nTr = god, ra = sun) combined with separators to build quadrats, groups and words."
+msgstr "符号遵循加德纳符号表：每个符号都有代码（例如 nTr = 神，ra = 太阳），与分隔符组合构成方块、组合和单词。"
+
+#: includes/class-settings.php:378
+msgid "Syntax reference (tags)"
+msgstr "语法参考（标签）"
+
+#: includes/class-settings.php:382
+#: includes/class-settings.php:463
+#: includes/class-settings.php:534
+msgid "Tag"
+msgstr "标签"
+
+#: includes/class-settings.php:383
+#: includes/class-settings.php:464
+#: includes/class-settings.php:535
+msgid "What it does"
+msgstr "作用"
+
+#: includes/class-settings.php:384
+msgid "Example"
+msgstr "示例"
+
+#: includes/class-settings.php:390
+msgid "Code of a sign (Gardiner list). Without a separator, signs follow each other on the line."
+msgstr "符号代码（加德纳符号表）。没有分隔符时，符号在同一行依次排列。"
+
+#: includes/class-settings.php:395
+msgid "Stacks signs vertically (quadrat)"
+msgstr "纵向堆叠符号（方块）"
+
+#: includes/class-settings.php:400
+msgid "Groups signs horizontally"
+msgstr "横向组合符号"
+
+#: includes/class-settings.php:405
+msgid "Juxtaposes signs on the same line"
+msgstr "在同一行并列符号"
+
+#: includes/class-settings.php:409
+msgid "space"
+msgstr "空格"
+
+#: includes/class-settings.php:420
+msgid "Cartouche / enclosure"
+msgstr "王名圈／围框"
+
+#: includes/class-settings.php:425
+#: includes/class-settings.php:496
+msgid "Shen ring"
+msgstr "申环"
+
+#: includes/class-settings.php:430
+msgid "Overlays one sign on another"
+msgstr "将一个符号叠加在另一个上"
+
+#: includes/class-settings.php:435
+msgid "Rotates the previous sign (suffix after the sign)"
+msgstr "旋转前一个符号（写在符号之后的后缀）"
+
+#: includes/class-settings.php:440
+msgid "Marks the text red (papyri; suffix)"
+msgstr "将文本标为红色（纸草文献；后缀）"
+
+#: includes/class-settings.php:445
+msgid "Literal brackets (not a cartouche)"
+msgstr "字面方括号（不是王名圈）"
+
+#: includes/class-settings.php:451
+msgid "Cartouches (all variants)"
+msgstr "王名圈（所有变体）"
+
+#: includes/class-settings.php:454
+msgid "Cartouches (royal names inside an oval) are written with the < and > enclosures. The oval adapts to the content: if you stack signs with \":\", the cartouche becomes vertical."
+msgstr "王名圈（椭圆中的王名）用 < 和 > 围框书写。椭圆会根据内容调整：如果用「:」堆叠符号，王名圈会变为纵向。"
+
+#: includes/class-settings.php:465
+#: includes/class-settings.php:536
+#: includes/class-settings.php:577
+msgid "Result"
+msgstr "效果"
+
+#: includes/class-settings.php:471
+msgid "Simple cartouche"
+msgstr "简单王名圈"
+
+#: includes/class-settings.php:476
+msgid "Cartouche with a royal name (Menkheperre)"
+msgstr "含王名的王名圈（孟赫佩尔拉）"
+
+#: includes/class-settings.php:481
+msgid "Cartouche with a quadrat (taller)"
+msgstr "含方块的王名圈（更高）"
+
+#: includes/class-settings.php:486
+msgid "VERTICAL CARTOUCHE: stacked signs; the oval grows taller"
+msgstr "纵向王名圈：符号堆叠，椭圆随之加高"
+
+#: includes/class-settings.php:491
+msgid "Cartouche with two juxtaposed words"
+msgstr "含两个并列单词的王名圈"
+
+#: includes/class-settings.php:501
+msgid "Walled enclosure"
+msgstr "城墙形围框"
+
+#: includes/class-settings.php:506
+msgid "Cartouche, H variant"
+msgstr "王名圈，H 变体"
+
+#: includes/class-settings.php:511
+msgid "Cartouche with an initial sign inside (phonetic complement: s, b, h, 1…)"
+msgstr "内含首个符号的王名圈（表音补充：s、b、h、1…）"
+
+#: includes/class-settings.php:516
+msgid "Cartouche with initial b"
+msgstr "以 b 开头的王名圈"
+
+#: includes/class-settings.php:522
+msgid "Orientation, rotation and shading"
+msgstr "方向、旋转与阴影"
+
+#: includes/class-settings.php:525
+msgid "To change the orientation of the whole line, use the block's \"Direction\" option (right to left, like classical Egyptian). To rotate or shade a single sign, the modifiers go AFTER the sign (suffix):"
+msgstr "要改变整行的方向，请使用区块的「方向」选项（像古典埃及语一样从右到左）。要旋转或给单个符号加阴影，修饰符写在符号之后（后缀）："
+
+#: includes/class-settings.php:542
+msgid "Rotates the previous sign (font variants)"
+msgstr "旋转前一个符号（字体变体）"
+
+#: includes/class-settings.php:547
+msgid "Rotates the previous sign 90°, 180° or 270°"
+msgstr "将前一个符号旋转 90°、180° 或 270°"
+
+#: includes/class-settings.php:552
+msgid "Horizontal, vertical and reordering transpositions"
+msgstr "横向、纵向及重新排序的换位"
+
+#: includes/class-settings.php:557
+msgid "Shades the previous sign (1-4 = corners)"
+msgstr "为前一个符号加阴影（1-4 = 四角）"
+
+#. translators: %s is an example.
+#: includes/class-settings.php:566
+#, php-format
+msgid "You can also mark a fragment in red (papyri) by typing %s at the end of the text."
+msgstr "你还可以在文本末尾输入 %s，将片段标为红色（纸草文献）。"
+
+#: includes/class-settings.php:572
+msgid "Complete examples"
+msgstr "完整示例"
+
+#: includes/class-settings.php:576
+msgid "MdC text"
+msgstr "MdC 文本"
+
+#. translators: %s is the composer tool name.
+#: includes/class-settings.php:593
+#, php-format
+msgid "If you don't remember the Unicode encoding of a fragment, use the %s on this same page to compose the text and copy it."
+msgstr "如果不记得某个片段的 Unicode 编码，请使用本页的%s组合文本并复制。"
+
+#: includes/class-settings.php:599
+msgid "Shortcode [hiero]"
+msgstr "简码 [hiero]"
+
+#: includes/class-settings.php:602
+msgid "The shortcode is used in the classic editor. It accepts MdC transliteration directly (converted on the fly) or Unicode hieroglyphic encoding, and flows inline with the text:"
+msgstr "简码用于经典编辑器。它直接接受 MdC 转写（即时转换）或象形文字 Unicode 编码，并在正文中内联显示："
+
+#: includes/class-settings.php:608
+msgid "The king [hiero]ra-ms-sw[/hiero] built a temple.   ← MdC, converted automatically"
+msgstr "The king [hiero]ra-ms-sw[/hiero] built a temple.   ← MdC，自动转换"
+
+#: includes/class-settings.php:613
+msgid "Attribute"
+msgstr "属性"
+
+#: includes/class-settings.php:614
+msgid "Values"
+msgstr "取值"
+
+#: includes/class-settings.php:615
+msgid "Description"
+msgstr "说明"
+
+#: includes/class-settings.php:619
+msgid "Sign size (default: the one from settings)."
+msgstr "符号大小（默认：设置中的值）。"
+
+#: includes/class-settings.php:620
+msgid "Sign color (empty = inherits the theme)."
+msgstr "符号颜色（留空 = 继承主题）。"
+
+#: includes/class-settings.php:621
+msgid "Block alignment."
+msgstr "区块对齐方式。"
+
+#: includes/class-settings.php:622
+msgid "Direction: left to right or right to left."
+msgstr "方向：从左到右或从右到左。"
+
+#: includes/class-settings.php:623
+msgid "Sign separation."
+msgstr "符号间距。"
+
+#: includes/class-settings.php:624
+msgid "Shading pattern for damaged signs."
+msgstr "受损符号的阴影样式。"
+
+#: includes/class-settings.php:625
+msgid "Line height (multiplier)."
+msgstr "行高（倍数）。"
+
+#: includes/class-settings.php:626
+msgid "Allow line breaks in long fragments."
+msgstr "允许长片段换行。"
+
+#: includes/class-settings.php:630
+msgid "Tips and FAQ"
+msgstr "提示与常见问题"
+
+#. translators: %s is a path.
+#: includes/class-settings.php:636
+#, php-format
+msgid "The NewGardiner font is served from the plugin itself. If the host prevented including it (upload limit), the plugin loads it automatically from the official HieroJax CDN (%s)."
+msgstr "NewGardiner 字体由插件自身提供。如果主机限制无法包含该字体（上传大小限制），插件会自动从 HieroJax 官方 CDN（%s）加载。"
+
+#: includes/class-settings.php:643
+msgid "If an MdC code is not yet encoded in Unicode, the preview shows the � character and the editor warns. Check the code or use the manual Unicode encoding."
+msgstr "如果某个 MdC 代码尚未收录于 Unicode，预览会显示 � 字符并给出警告。请检查代码或手动输入 Unicode 编码。"
+
+#: includes/class-settings.php:651
+msgid "Scripts and the font are only loaded on pages containing hieroglyphs, so the rest of the site stays fast."
+msgstr "脚本和字体只在包含象形文字的页面加载，网站其余部分依然快速。"
+
+#. translators: %s is a menu path.
+#: includes/class-settings.php:661
+msgid "Each block can be customized individually from its options panel; the defaults on this page only affect new blocks and the shortcode."
+msgstr "每个区块都可以在其选项面板中单独设置；本页的默认值只影响新区块和简码。"
+
+#: includes/class-settings.php:668
+msgid "Credits"
+msgstr "致谢"
+
+#. translators: %1$s and %2$s are project names with links.
+#: includes/class-settings.php:673
+#, php-format
+msgid "Rendering engine and converter: %1$s (GPL-3.0). Font: %2$s (SIL OFL 1.1). Both by Mark-Jan Nederhof (University of St Andrews)."
+msgstr "渲染引擎与转换器：%1$s（GPL-3.0）。字体：%2$s（SIL OFL 1.1）。二者均由 Mark-Jan Nederhof（圣安德鲁斯大学）开发。"
+
+#: assets/admin-converter.js:64
+msgid "The conversion contains signs not yet available in Unicode (�). Check the MdC codes."
+msgstr "转换结果包含 Unicode 尚未收录的符号（�）。请检查 MdC 代码。"
+
+#: build/index.js:1
+msgid "Uniform"
+msgstr "均匀"
+
+#: build/index.js:1
+msgid "Hatching"
+msgstr "斜线填充"
+
+#: build/index.js:1
+msgid "Left to right"
+msgstr "从左到右"
+
+#: build/index.js:1
+msgid "Right to left (hieroglyphic)"
+msgstr "从右到左（象形文字）"
+
+#: build/index.js:1
+msgid "Vertical (top → bottom)"
+msgstr "纵向（上 → 下）"
+
+#: build/index.js:1
+msgid "Vertical (bottom → top)"
+msgstr "纵向（下 → 上）"
+
+#: build/index.js:1
+msgid "Left"
+msgstr "左"
+
+#: build/index.js:1
+msgid "Center"
+msgstr "居中"
+
+#: build/index.js:1
+msgid "Right"
+msgstr "右"
+
+#: build/index.js:1
+msgid "Display options"
+msgstr "显示选项"
+
+#: build/index.js:1
+msgid "Alignment"
+msgstr "对齐"
+
+#: build/index.js:1
+msgid "Direction"
+msgstr "方向"
+
+#: build/index.js:1
+msgid "Classical Egyptian is read from right to left; the vertical direction (vlr) draws cartouches vertically."
+msgstr "古典埃及语从右向左阅读；纵向方向（vlr）会将王名圈纵向绘制。"
+
+#: build/index.js:1
+msgid "Sign separation"
+msgstr "符号间距"
+
+#: build/index.js:1
+msgid "Line height"
+msgstr "行高"
+
+#: build/index.js:1
+msgid "Shading"
+msgstr "阴影"
+
+#: build/index.js:1
+msgid "Allow long lines to break"
+msgstr "允许长行换行"
+
+#: build/index.js:1
+msgid "Advanced"
+msgstr "高级"
+
+#: build/index.js:1
+msgid "Edit the Unicode encoding directly"
+msgstr "直接编辑 Unicode 编码"
+
+#: build/index.js:1
+msgid "Useful for cartouches or other details the automatic conversion does not preserve."
+msgstr "适用于自动转换无法保留的王名圈或其他细节。"
+
+#: build/index.js:1
+msgid "View Unicode encoding"
+msgstr "查看 Unicode 编码"
+
+#: build/index.js:1
+msgid "Generated Unicode encoding"
+msgstr "生成的 Unicode 编码"
+
+#: build/index.js:1
+msgid "Unicode encoding (advanced)"
+msgstr "Unicode 编码（高级）"
+
+#: build/index.js:1
+msgid "Type the hieroglyphic Unicode encoding directly (U+13000+ characters and quadrat controls)."
+msgstr "直接输入象形文字 Unicode 编码（U+13000 及以上字符和方块控制符）。"
+
+#: build/index.js:1
+msgid "Sign codes (nTr, ra, anx…) with separators: \":\" (vertical), \"*\" (horizontal), \"-\" (juxtaposition). Cartouches with \"<\" and \">\" (e.g. <- mn-xpr-ra ->). Full guide in Settings → Egyptian Hieroglyphs."
+msgstr "符号代码（nTr、ra、anx…）及分隔符：「:」（纵向）、「*」（横向）、「-」（并列）。王名圈用「<」和「>」（例如 <- mn-xpr-ra ->）。完整指南见 设置 → 埃及象形文字。"
+
+#: build/index.js:1
+msgid "The preview will appear here. Type an MdC phrase above."
+msgstr "预览将显示在这里。请在上方输入 MdC 短语。"
+
+#: build/block.json
+msgctxt "block title"
+msgid "Egyptian Hieroglyphs (MdC)"
+msgstr "埃及象形文字 (MdC)"
+
+#: build/block.json
+msgctxt "block description"
+msgid "Renders Egyptian hieroglyphs from Manuel de Codage (MdC) notation, using HieroJax and the NewGardiner font."
+msgstr "根据 Manuel de Codage (MdC) 记法渲染埃及象形文字，使用 HieroJax 和 NewGardiner 字体。"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "hieroglyph"
+msgstr "象形文字"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "egyptian"
+msgstr "埃及"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "egyptology"
+msgstr "埃及学"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "mdc"
+msgstr "mdc"
+
+#: build/block.json
+msgctxt "block keyword"
+msgid "transliteration"
+msgstr "转写"
+
+msgid "God (nTr)"
+msgstr "神 (nTr)"
+
+msgid "Life (anx)"
+msgstr "生命 (anx)"
+
+msgid "Life, prosperity, health"
+msgstr "生命、繁荣、健康"
+
+msgid "Cartouche of Thutmose III"
+msgstr "图特摩斯三世的王名圈"
+
+msgid "Ramesses"
+msgstr "拉美西斯"
+
+msgid "Offering formula (Htp-di-nsw)"
+msgstr "供奉祷文 (Htp-di-nsw)"
+
+msgid "Click a sign or operator to insert it at the cursor position. You can keep typing in the block while this window is open."
+msgstr "点击符号或运算符，将其插入到光标位置。此窗口打开时仍可继续在区块中输入。"
+
+msgid "Category"
+msgstr "分类"
+
+msgid "Open the sign composer"
+msgstr "打开符号编辑器"
+
+msgid "Accessibility and caption"
+msgstr "无障碍与说明文字"
+
+msgid "Alternative text"
+msgstr "替代文本"
+
+msgid "Read by screen readers instead of the hieroglyphs. If empty, the MdC transliteration is used."
+msgstr "屏幕阅读器将朗读此文本而非象形文字。留空时使用 MdC 转写。"
+
+msgid "Caption (translation)"
+msgstr "说明文字（译文）"
+
+msgid "Optional text shown under the hieroglyphs, e.g. the translation."
+msgstr "显示在象形文字下方的可选文本，例如译文。"
+
+msgid "Sign composer"
+msgstr "符号编辑器"
+
+msgid "Examples:"
+msgstr "示例："
+
+#, javascript-format
+msgid "Line %1$d: %2$s"
+msgstr "第 %1$d 行：%2$s"
+
+msgid "The conversion contains signs that are not available in Unicode (�). Check the MdC codes or edit the Unicode encoding directly."
+msgstr "转换结果包含 Unicode 中没有的符号（�）。请检查 MdC 代码或直接编辑 Unicode 编码。"
+
+msgid "Egyptian hieroglyphs"
+msgstr "埃及象形文字"
+
+#, php-format
+msgid "Egyptian hieroglyphs: %s"
+msgstr "埃及象形文字：%s"
+
+msgid "Open the MdC to Unicode converter"
+msgstr "打开 MdC 转 Unicode 转换器"
+
+msgid "Direction: left to right, right to left, or vertical (top to bottom / bottom to top)."
+msgstr "方向：从左到右、从右到左或纵向（从上到下／从下到上）。"
+
+msgid "text"
+msgstr "文本"
+
+msgid "Alternative text for screen readers (default: the MdC transliteration)."
+msgstr "屏幕阅读器使用的替代文本（默认：MdC 转写）。"
+
+msgid "Caption shown under the hieroglyphs (e.g. the translation)."
+msgstr "显示在象形文字下方的说明文字（例如译文）。"

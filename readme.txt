@@ -4,7 +4,7 @@ Tags: hieroglyphs, egyptian, egyptology, transliteration, shortcode
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Type a phrase in [Manuel de Codage (MdC)](https://en.wikipedia.org/wiki/Manuel_d
 * **MdC text composer** in Settings → Egyptian Hieroglyphs: sign palette (Gardiner list), buttons for cartouches, quadrats and groups, live preview and copy of the result.
 * Scripts are only loaded on pages that contain hieroglyphs; the MdC parser (1.2 MB) is only loaded in the editor.
 * Signs are rendered as SVG: sharp at any size, and they can be copied and pasted.
-* **Translated** into English, Spanish, French, German, Italian, Arabic and Japanese: the editor, settings and composer follow the language of your WordPress dashboard.
+* **Translated** into English, Spanish, French, German, Italian, Portuguese (Portugal and Brazil), Chinese (Simplified), Arabic and Japanese: the editor, settings and composer follow the language of your WordPress dashboard.
 
 **MdC example:** `nTr:r` renders the "god" sign (𓊹) above the "r" (𓂋) in a vertical quadrat; `ra:Z1*t:Z1` combines quadrats with vertical and horizontal separators.
 
@@ -79,6 +79,9 @@ Only on pages that contain the block or the shortcode. The font (2.6 MB) and the
 
 == Upgrade Notice ==
 
+= 1.6.3 =
+Portuguese (Portugal and Brazil) and Simplified Chinese translations.
+
 = 1.6.2 =
 Arabic and Japanese translations, right-to-left admin support, and the block name now appears translated in the editor.
 
@@ -92,6 +95,10 @@ Sign composer inside the block, accessible output with optional caption, lighter
 English is now the source language; Spanish, French, German and Italian translations included.
 
 == Changelog ==
+
+= 1.6.3 =
+
+* New: Portuguese (pt_PT), Brazilian Portuguese (pt_BR) and Simplified Chinese (zh_CN) translations.
 
 = 1.6.2 =
 

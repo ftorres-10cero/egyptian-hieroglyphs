@@ -4,7 +4,7 @@ Tags: hieroglyphs, egyptian, egyptology, mdc, transliteration, block, shortcode,
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,10 @@ El inglés pasa a ser el idioma fuente; se incluyen traducciones al español, fr
 
 == Changelog ==
 
+= 1.6.3 =
+
+* Nuevo: traducciones al portugués (pt_PT), portugués de Brasil (pt_BR) y chino simplificado (zh_CN).
+
 = 1.6.2 =
 
 * Nuevo: traducciones al árabe (ar) y al japonés (ja).
@@ -89,7 +93,7 @@ El inglés pasa a ser el idioma fuente; se incluyen traducciones al español, fr
 
 * Corregido: la vista previa del bloque en el editor apilaba en vertical el texto de izquierda a derecha (el editor enviaba `data-dir="ltr"`, que HieroJax no reconoce). El contenido guardado no se veía afectado.
 * Corregido: en WordPress 6.3+ (lienzo del editor en iframe) la vista previa usaba una fuente de reserva porque la hoja de estilos de HieroJax y la fuente NewGardiner no se cargaban dentro del lienzo.
-* Documentación: capturas y banner nuevos; idiomas incluidos (inglés, español, francés, alemán, italiano, árabe y japonés) en la descripción.
+* Documentación: capturas y banner nuevos; idiomas incluidos (inglés, español, francés, alemán, italiano, portugués de Portugal y de Brasil, chino simplificado, árabe y japonés) en la descripción.
 
 = 1.5.9 =
 
