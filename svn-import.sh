@@ -13,9 +13,9 @@
 #
 # Copia el código a trunk/ y tags/, y los assets del directorio
 # (capturas, icono y banner) a assets/ con los nombres que exige WordPress.org:
-#   assets/screenshot-1.png ... screenshot-3.png
+#   assets/screenshot-1.png ... screenshot-N.png (screenshots/screenshot-N.png)
 #   assets/icon-256x256.png
-#   assets/banner-772x250.png
+#   assets/banner-772x250.png y banner-1544x500.png
 set -euo pipefail
 
 SLUG="${SLUG:-egyptian-hieroglyphs-mdc}"
@@ -60,13 +60,14 @@ echo "==> Assets del directorio (capturas, icono, banner)"
 mkdir -p "$TMP/svn/assets"
 
 # Capturas (nombres que exige WordPress.org)
-[ -f "$PLUGIN_DIR/screenshots/screenshot-1-frontend.png" ] && cp "$PLUGIN_DIR/screenshots/screenshot-1-frontend.png" "$TMP/svn/assets/screenshot-1.png"
-[ -f "$PLUGIN_DIR/screenshots/screenshot-2-editor.png" ] && cp "$PLUGIN_DIR/screenshots/screenshot-2-editor.png" "$TMP/svn/assets/screenshot-2.png"
-[ -f "$PLUGIN_DIR/screenshots/screenshot-3-converter.png" ] && cp "$PLUGIN_DIR/screenshots/screenshot-3-converter.png" "$TMP/svn/assets/screenshot-3.png"
+for f in "$PLUGIN_DIR"/screenshots/screenshot-[0-9]*.png; do
+  [ -f "$f" ] && cp "$f" "$TMP/svn/assets/$(basename "$f")"
+done
 
 # Icono y banner (nombres que exige WordPress.org)
 [ -f "$PLUGIN_DIR/.wordpress-org/icon-256x256.png" ] && cp "$PLUGIN_DIR/.wordpress-org/icon-256x256.png" "$TMP/svn/assets/icon-256x256.png"
 [ -f "$PLUGIN_DIR/.wordpress-org/banner-772x250.png" ] && cp "$PLUGIN_DIR/.wordpress-org/banner-772x250.png" "$TMP/svn/assets/banner-772x250.png"
+[ -f "$PLUGIN_DIR/.wordpress-org/banner-1544x500.png" ] && cp "$PLUGIN_DIR/.wordpress-org/banner-1544x500.png" "$TMP/svn/assets/banner-1544x500.png"
 
 echo "==> Añadiendo ficheros nuevos (svn add) y subiendo"
 cd "$TMP/svn"

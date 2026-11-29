@@ -218,7 +218,8 @@ export default function Edit( { attributes, setAttributes } ) {
 	const commonSpanProps = {
 		className: 'hierojax',
 		'data-type': 'svg',
-		'data-dir': dir,
+		// hierojax solo entiende hlr/hrl/vlr/vrl: «ltr» se omite (como en save.js).
+		...( dir && dir !== 'ltr' ? { 'data-dir': dir } : {} ),
 		'data-sep': String( sep ),
 		'data-linesize': String( linesize ),
 		'data-shadepattern': shade,

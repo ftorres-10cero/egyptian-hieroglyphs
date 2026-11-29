@@ -78,6 +78,28 @@ class Assets {
 	}
 
 	/**
+	 * Encola el CSS de hierojax y la fuente NewGardiner en el lienzo del editor.
+	 */
+	public static function enqueue_canvas_font() {
+		if ( file_exists( FT_HIERO_PLUGIN_DIR . 'assets/fonts/NewGardiner.woff2' ) ) {
+			$src = 'url(' . esc_url_raw( plugins_url( 'assets/fonts/NewGardiner.woff2', FT_HIERO_PLUGIN_FILE ) ) . ') format("woff2")';
+		} else {
+			$src = 'url(https://nederhof.github.io/hierojax/NewGardiner.otf) format("opentype")';
+		}
+		if ( ! wp_style_is( 'ftorres-hiero-css', 'registered' ) ) {
+			self::register();
+		}
+		// hierojax.css asigna la familia «Hieroglyphic» a los SVG; esta regla
+		// va después para que su @font-face apunte al WOFF2 empaquetado.
+		wp_register_style( 'ftorres-hiero-canvas-font', false, array( 'ftorres-hiero-css' ), FT_HIERO_VERSION );
+		wp_enqueue_style( 'ftorres-hiero-canvas-font' );
+		wp_add_inline_style(
+			'ftorres-hiero-canvas-font',
+			'@font-face{font-family:"Hieroglyphic";src:' . $src . ';font-display:block;}'
+		);
+	}
+
+	/**
 	 * Encola los assets del editor de bloques.
 	 */
 	public static function enqueue_editor() {

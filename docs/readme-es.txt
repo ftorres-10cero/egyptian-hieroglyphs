@@ -4,7 +4,7 @@ Tags: hieroglyphs, egyptian, egyptology, mdc, transliteration, block, shortcode,
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.9
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,9 +65,12 @@ Solo en páginas que contienen el bloque o el shortcode. La fuente (2,6 MB) y el
 
 == Screenshots ==
 
-1. Bloque de Gutenberg con vista previa en vivo del MdC.
-2. Opciones del bloque (tamaño, dirección, color, sombreado).
-3. Constructor de textos MdC en Ajustes → Jeroglíficos Egipcios (paleta de signos y vista previa).
+1. Frontend: cartuchos, fórmula de ofrendas de derecha a izquierda, signos en color con pie y el shortcode `[hiero]` dentro de una frase.
+2. El bloque en el editor: escribe MdC y ves los jeroglíficos al instante; tamaño, alineación, dirección, color y separación en la barra lateral.
+3. Compositor de signos dentro del bloque: paleta Gardiner por categorías, búsqueda y botones de cartuchos, cuadratines y grupos.
+4. Ajustes → Egyptian Hieroglyphs: valores por defecto y compositor MdC con vista previa y botones de copiar.
+5. Ayuda integrada: todas las variantes de cartucho y recinto con su código MdC y el resultado.
+6. Conversor MdC → Unicode: pega el resultado en cualquier shortcode, widget o maquetador.
 
 == Upgrade Notice ==
 
@@ -75,6 +78,12 @@ Solo en páginas que contienen el bloque o el shortcode. La fuente (2,6 MB) y el
 El inglés pasa a ser el idioma fuente; se incluyen traducciones al español, francés, alemán e italiano.
 
 == Changelog ==
+
+= 1.6.1 =
+
+* Corregido: la vista previa del bloque en el editor apilaba en vertical el texto de izquierda a derecha (el editor enviaba `data-dir="ltr"`, que HieroJax no reconoce). El contenido guardado no se veía afectado.
+* Corregido: en WordPress 6.3+ (lienzo del editor en iframe) la vista previa usaba una fuente de reserva porque la hoja de estilos de HieroJax y la fuente NewGardiner no se cargaban dentro del lienzo.
+* Documentación: capturas y banner nuevos; idiomas incluidos (inglés, español, francés, alemán e italiano) en la descripción.
 
 = 1.5.9 =
 

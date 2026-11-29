@@ -11,7 +11,7 @@
  * Plugin Name:       Egyptian Hieroglyphs (MdC)
  * Plugin URI:        https://www.ftorres.es/mis-proyectos/jeroglificos-egipcios-prueba-del-plugin-mdc/
  * Description:       Renders Egyptian hieroglyphs from Manuel de Codage (MdC) transliteration as SVG, using HieroJax and the NewGardiner font. Includes a Gutenberg block and a shortcode.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            ftorres.es
@@ -24,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FT_HIERO_VERSION', '1.6.0' );
+define( 'FT_HIERO_VERSION', '1.6.1' );
 define( 'FT_HIERO_PLUGIN_FILE', __FILE__ );
 define( 'FT_HIERO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FT_HIERO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -67,6 +67,22 @@ function ft_hiero_enqueue_editor_assets() {
 	EgyptianHieroglyphs\Assets::enqueue_editor();
 }
 add_action( 'enqueue_block_editor_assets', 'ft_hiero_enqueue_editor_assets' );
+
+/**
+ * Declara la fuente jeroglífica dentro del lienzo del editor.
+ *
+ * Desde WordPress 6.3 el lienzo de bloques es un iframe: la FontFace que
+ * hierojax añade a document.fonts del documento principal no llega a él y la
+ * vista previa se dibujaba con una fuente de reserva (signos amontonados).
+ * enqueue_block_assets sí se inyecta en el iframe.
+ */
+function ft_hiero_enqueue_canvas_font() {
+	if ( ! is_admin() ) {
+		return;
+	}
+	EgyptianHieroglyphs\Assets::enqueue_canvas_font();
+}
+add_action( 'enqueue_block_assets', 'ft_hiero_enqueue_canvas_font' );
 
 /**
  * Encola los assets del frontend solo cuando el bloque aparece en el contenido.
