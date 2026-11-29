@@ -26,6 +26,8 @@ Escribe una frase en [Manuel de Codage (MdC)](https://es.wikipedia.org/wiki/Manu
 
 **Ejemplo de MdC:** `nTr:r` renderiza el signo "dios" (𓊹) sobre la "r" (𓂋) en un cuadro vertical; `ra:Z1*t:Z1` combina cuadros con separadores vertical y horizontal.
 
+**Ayuda a traducir:** el plugin incluye traducciones a 10 idiomas, pero la mayoría todavía necesita la revisión de hablantes nativos para que WordPress.org las reparta como paquetes de idioma. Si hablas francés, alemán, italiano, portugués, chino, árabe, japonés u otro idioma, puedes ayudar en unos minutos en [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/egyptian-hieroglyphs-mdc/): revisa o sugiere textos (basta una cuenta de WordPress.org). Si quieres ser editor de traducciones de tu idioma, escribe en el [foro de soporte](https://wordpress.org/support/plugin/egyptian-hieroglyphs-mdc/) y te propondré.
+
 **Créditos:** motor de render y conversor de [HieroJax](https://github.com/nederhof/hierojax) (GPL-3.0) y fuente [NewGardiner](https://github.com/nederhof/newgardiner) (SIL OFL 1.1), ambos de Mark-Jan Nederhof (Universidad de St Andrews). Ver `licenses/` para los textos completos.
 
 == Installation ==
